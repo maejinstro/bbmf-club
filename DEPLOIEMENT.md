@@ -1,3 +1,5 @@
+> Cible actuelle : Render sans Docker. Voir [docs/render.md](docs/render.md). Les instructions Docker ci-dessous sont historiques.
+
 # Préparation du déploiement - état au 9 novembre 2026
 
 ## 1. État et limite

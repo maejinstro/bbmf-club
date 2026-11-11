@@ -6,10 +6,16 @@ import { rateLimit } from 'express-rate-limit';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { rejectForeignWrites } from './config/runtime.js';
 
+import type { NestExpressApplication } from '@nestjs/platform-express';
+import { mountFrontend } from './config/hosting.js';
+
 process.env.TZ = 'Europe/Brussels';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule);
+  const hosted = process.env.SERVE_FRONTEND === 'true';
+  const apiPrefix = hosted ? '/api/v1' : '';
+  if (hosted) app.setGlobalPrefix('api/v1');
   const proxyHops = process.env.NODE_ENV === 'production'
     ? Number(process.env.TRUST_PROXY_HOPS ?? 0)
     : 0;
@@ -30,21 +36,21 @@ async function bootstrap() {
     credentials: true,
   });
 
-  app.use('/auth/login', rateLimit({
+  app.use(`${apiPrefix}/auth/login`, rateLimit({
     windowMs: 15 * 60 * 1000, limit: 10, standardHeaders: 'draft-8', legacyHeaders: false,
     skipSuccessfulRequests: true,
     message: { statusCode: 429, message: 'Trop de tentatives. Réessayez dans 15 minutes.' },
   }));
 
-  app.use('/auth/forgot-password', rateLimit({
+  app.use(`${apiPrefix}/auth/forgot-password`, rateLimit({
     windowMs: 15 * 60 * 1000, limit: 5, standardHeaders: 'draft-8', legacyHeaders: false,
     message: { statusCode: 429, message: 'Trop de demandes. Réessayez dans 15 minutes.' },
   }));
-  app.use('/auth/password-link-status', rateLimit({
+  app.use(`${apiPrefix}/auth/password-link-status`, rateLimit({
     windowMs: 15 * 60 * 1000, limit: 30, standardHeaders: 'draft-8', legacyHeaders: false,
     message: { statusCode: 429, message: 'Trop de tentatives. Réessayez dans 15 minutes.' },
   }));
-  app.use('/auth/reset-password', rateLimit({
+  app.use(`${apiPrefix}/auth/reset-password`, rateLimit({
     windowMs: 15 * 60 * 1000, limit: 10, standardHeaders: 'draft-8', legacyHeaders: false,
     message: { statusCode: 429, message: 'Trop de tentatives. Réessayez dans 15 minutes.' },
   }));
@@ -86,6 +92,8 @@ async function bootstrap() {
     SwaggerModule.setup('api', app, document);
   }
   app.enableShutdownHooks();
+
+  if (hosted) await mountFrontend(app);
 
   await app.listen(Number(process.env.PORT) || 3000, process.env.HOST || '127.0.0.1');
 }

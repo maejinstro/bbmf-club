@@ -33,7 +33,7 @@ export class AuthController {
                         httpOnly: true,
                         secure: process.env.NODE_ENV === 'production',
                         sameSite: 'lax',
-                        path: '/auth',
+                        path: process.env.SERVE_FRONTEND === 'true' ? '/api/v1/auth' : '/auth',
                         maxAge: 7 * 24 * 60 * 60 * 1000,
                 };
         }

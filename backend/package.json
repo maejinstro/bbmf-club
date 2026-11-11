@@ -27,7 +27,8 @@
     "migration:revert": "npm run typeorm migration:revert",
     "seed:fixtures:2026-2027": "npm run build && node scripts/seed-2026-2027-fixtures.mjs",
     "rollback:fixtures:2026-2027": "node scripts/seed-2026-2027-fixtures.mjs --rollback",
-    "bootstrap:production": "node scripts/bootstrap-production.mjs"
+    "bootstrap:production": "node scripts/bootstrap-production.mjs",
+    "start:render": "npm run migration:run && npm run bootstrap:production && node dist/main.js"
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",
