@@ -1,0 +1,80 @@
+<section class="sheet" aria-labelledby="sheet-title">
+  <header><h3 id="sheet-title">Feuille de présence</h3>
+    <button type="button" (click)="reload()" [disabled]="saving() || loading()">Actualiser</button>
+  </header>
+  @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+  @if (success()) { <p class="success" role="status">{{ success() }}</p> }
+  @if (loading()) { <p role="status">Chargement de la feuille…</p> }
+  @else if (sheet(); as data) {
+    @if (!management() && data.matchStatus === 'scheduled') { <p>Confirmation avant le {{ deadlineLabel() }} (heure de Bruxelles).</p> }
+    @if (data.matchStatus === 'played') {
+      <p>Présences clôturées. Les statistiques sportives sont saisies séparément par l’encadrement.</p>
+    } @else if (data.matchStatus === 'postponed' || data.matchStatus === 'cancelled') {
+      <p>Match reporté ou annulé : aucune modification autorisée.</p>
+    } @else if (management()) {
+      <p>Corrigez les présences avant de passer le match à « Joué ». Les joueurs en attente resteront sans feuille.</p>
+    }
+    @if (data.players.length === 0) { <p>Aucun joueur éligible.</p> }
+    @for (player of data.players; track player.idUser) {
+      <article class="player">
+        <h4>{{ playerLabel(player) }} <span class="badge">{{ labels[player.status] }}</span></h4>
+        @if (canEdit(player)) {
+          <div class="actions" aria-label="Modifier la présence">
+            <button type="button" (click)="updateAvailability(player, 'available')" [disabled]="saving() || player.status === 'available'">Présent</button>
+            <button type="button" (click)="updateAvailability(player, 'absent')" [disabled]="saving() || player.status === 'absent'">Absent</button>
+            @if (management()) {
+              <button type="button" (click)="updateAvailability(player, 'injured')" [disabled]="saving() || player.status === 'injured'">Blessé</button>
+              <button type="button" (click)="updateAvailability(player, 'suspended')" [disabled]="saving() || player.status === 'suspended'">Suspendu</button>
+            }
+          </div>
+          @if (pendingAvailabilityChange()?.player.idUser === player.idUser) {
+            <div class="reason-box"><label>Motif du remplacement<textarea rows="3" maxlength="1000" [value]="availabilityComment()" (input)="availabilityComment.set($any($event.target).value)"></textarea></label><p>Un commentaire est requis pour remplacer une réponse existante.</p><div class="actions"><button type="button" (click)="confirmAvailabilityChange()" [disabled]="!availabilityComment().trim() || saving()">Confirmer le changement</button><button type="button" (click)="pendingAvailabilityChange.set(null); availabilityComment.set('')" [disabled]="saving()">Annuler</button></div></div>
+          }
+        } @else if (data.matchStatus === 'scheduled' || data.matchStatus === 'in_progress') {
+          <p>@if (player.lockedByTrainer) { Réponse verrouillée par l’encadrement; contacte-le pour toute modification. } @else { Modification réservée à l’encadrement ou délai de confirmation dépassé. }</p>
+        }
+        @if (player.availabilityComment) { <p class="presence-note">Motif de la dernière modification : {{ player.availabilityComment }}</p> }
+        @if (data.matchStatus === 'played') {
+          @if (player.statistics; as stats) {
+            <dl class="stats">
+              <div><dt>Minutes</dt><dd>{{ stats.playtime }}</dd></div>
+              <div><dt>Buts</dt><dd>{{ stats.playerGoals }}</dd></div>
+              <div><dt>Passes</dt><dd>{{ stats.playerAssists }}</dd></div>
+              <div><dt>Note / 5</dt><dd>{{ stats.playerNote ?? '—' }}</dd></div>
+              <div><dt>Jaunes / rouges</dt><dd>{{ stats.cYellow }} / {{ stats.cRed }}</dd></div>
+              <div><dt>Rang MVP</dt><dd>{{ stats.mvpRank ?? '—' }}</dd></div>
+              <div><dt>Blessure pendant le match</dt><dd>{{ stats.injury ? 'Oui' : 'Non' }}</dd></div>
+            </dl>
+          } @else { <p>Aucune feuille enregistrée pour ce joueur.</p> }
+          @if (player.canEditStatistics) {
+            <button type="button" (click)="editStatistics(player)" [disabled]="saving()">Saisir les statistiques</button>
+          }
+        }
+      </article>
+    }
+    @if (editor(); as player) {
+      <form [formGroup]="form" (ngSubmit)="saveStatistics()">
+        <h4>Statistiques de {{ playerLabel(player) }}</h4>
+        <fieldset [disabled]="saving()">
+          <legend>Performance après match</legend>
+          <div class="fields">
+            @for (field of numericFields; track field.key) {
+              <label>{{ field.label }} (0–{{ field.max }})
+                <input type="number" [formControlName]="field.key" min="0" [max]="field.max" step="1" required>
+              </label>
+            }
+            <label>Note sur 5 (facultative)<input type="number" formControlName="playerNote" min="0" max="5" step="0.01"></label>
+            <label>Rang MVP (facultatif, 1–3)<input type="number" formControlName="mvpRank" min="1" max="3" step="1"></label>
+            <label><input type="checkbox" formControlName="injury"> Blessure pendant le match</label>
+          </div>
+          <p>Sans temps de jeu : compteurs à zéro, aucune note, aucun rang MVP ni blessure.</p>
+          <div class="actions">
+            <button type="submit">{{ saving() ? 'Enregistrement…' : 'Enregistrer les statistiques' }}</button>
+            <button type="button" (click)="editor.set(null)">Fermer</button>
+          </div>
+        </fieldset>
+      </form>
+    }
+    <p><a routerLink="/dashboard" [queryParams]="{ seasonId: match.seasonId }">Consulter mes statistiques de la saison</a></p>
+  }
+</section>

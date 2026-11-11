@@ -1,0 +1,53 @@
+import { ConfigService } from '@nestjs/config';
+import { MailerService } from './mailer.service.js';
+
+describe('ZeptoMail delivery', () => {
+  const expiry = new Date('2026-12-01T12:00:00Z');
+  function mailer(extra: Record<string, string> = {}) {
+    return new MailerService(new ConfigService({ FRONTEND_URL: 'http://localhost:4200', ...extra }));
+  }
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('keeps administrative fallback without credentials and never calls the provider', async () => {
+    const send = vi.fn(); vi.stubGlobal('fetch', send);
+    const service = mailer();
+    expect(await service.sendAccountActivation('player@example.test', 'http://localhost:4200/reset-password', expiry)).toBe(false);
+    expect(await service.sendPasswordReset('player@example.test', 'http://localhost:4200/reset-password', expiry)).toBe(false);
+    expect(send).not.toHaveBeenCalled();
+  });
+
+  it.each(['activation', 'reset'])('sends %s to the EU API with the expected authentication and content', async purpose => {
+    const send = vi.fn().mockResolvedValue({ ok: true, status: 200 }); vi.stubGlobal('fetch', send);
+    const service = mailer({ ZEPTOMAIL_API_KEY: 'Zoho-enczapikey test-only', EMAIL_FROM: 'club@example.test' });
+    const url = service.createPasswordResetUrl('test-token', purpose as 'activation' | 'reset');
+    expect(new URL(url).origin).toBe('http://localhost:4200');
+    expect(new URL(url).searchParams.get('purpose')).toBe(purpose === 'activation' ? 'activation' : null);
+    const result = purpose === 'activation'
+      ? await service.sendAccountActivation('player@example.test', url, expiry)
+      : await service.sendPasswordReset('player@example.test', url, expiry);
+    expect(result).toBe(true);
+    const [endpoint, request] = send.mock.calls[0];
+    expect(endpoint).toBe('https://cpaas.zoho.eu/v1.1/email');
+    expect(request.headers.Authorization).toBe('Zoho-enczapikey test-only');
+    const body = JSON.parse(request.body);
+    expect(body.from).toEqual({ address: 'club@example.test' });
+    expect(body.to).toEqual([{ email_address: { address: 'player@example.test' } }]);
+    expect(body.textbody).toContain(url);
+    expect(body.htmlbody).toContain(url);
+    expect(body.track_clicks).toBe(false);
+    expect(body.track_opens).toBe(false);
+    expect(request.signal).toBeInstanceOf(AbortSignal);
+  });
+
+  it.each([401, 429, 500])('preserves fallback when the provider returns HTTP %i', async status => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status }));
+    const service = mailer({ ZEPTOMAIL_API_KEY: 'test-only', EMAIL_FROM: 'club@example.test' });
+    expect(await service.sendPasswordReset('player@example.test', 'http://localhost:4200/reset-password', expiry)).toBe(false);
+  });
+
+  it('preserves fallback on a network failure or timeout', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('network timeout')));
+    const service = mailer({ ZEPTOMAIL_API_KEY: 'test-only', EMAIL_FROM: 'club@example.test' });
+    expect(await service.sendAccountActivation('player@example.test', 'http://localhost:4200/reset-password', expiry)).toBe(false);
+  });
+});

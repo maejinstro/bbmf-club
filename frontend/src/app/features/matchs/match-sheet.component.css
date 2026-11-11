@@ -1,0 +1,16 @@
+.sheet { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid #d4dce5; }
+header, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; }
+header { justify-content: space-between; }
+.player { padding: 1rem 0; border-bottom: 1px solid #e2e8f0; }
+.badge { display: inline-block; margin-left: .4rem; padding: .2rem .6rem; border-radius: 1rem; background: #e9eff5; color: #23354a; font-size: .85rem; }
+button { padding: .5rem .8rem; border: 1px solid #64748b; border-radius: .35rem; background: white; color: #17365a; cursor: pointer; }
+button:disabled { opacity: .55; cursor: default; }
+button:focus-visible, input:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+.stats, .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: .8rem; }
+dt { font-size: .85rem; color: #475569; } dd { margin: .2rem 0; font-weight: 600; }
+form { margin-top: 1rem; } fieldset { padding: 1rem; border: 1px solid #94a3b8; border-radius: .4rem; }
+label { display: flex; flex-direction: column; gap: .3rem; } input { padding: .5rem; min-width: 0; } input[type=checkbox] { align-self: flex-start; }
+.error { color: #991b1b; background: #fef2f2; padding: .7rem; } .success { color: #166534; background: #f0fdf4; padding: .7rem; }
+.reason-box { margin: .8rem 0; padding: .8rem; border-left: 3px solid #2563eb; background: #f8fafc; }
+.reason-box textarea { box-sizing: border-box; width: 100%; margin-top: .35rem; padding: .6rem; font: inherit; }
+.presence-note { color: #475569; font-size: .92rem; }

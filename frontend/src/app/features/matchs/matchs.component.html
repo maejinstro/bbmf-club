@@ -1,0 +1,171 @@
+<div class="matchs-container">
+    <header class="page-header">
+        <h1>Gestion des Matchs</h1>
+        <p class="subtitle">Calendrier et résultats du club</p>
+        @if (canWrite()) {
+            <button type="button" class="btn btn-primary" (click)="startCreating()" [disabled]="isSaving()">Nouveau Match</button>
+        }
+    </header>
+
+    @if (successMessage()) {
+    <div class="alert alert-success">
+        <p>{{ successMessage() }}</p>
+    </div>
+    }
+    @if (errorMessage()) {
+    <div class="alert alert-danger">
+        <p>{{ errorMessage() }}</p>
+    </div>
+    }
+
+    <div class="filters-bar">
+        <label for="matchSeason">Saison :</label>
+        <select id="matchSeason" (change)="onSeasonChange($event)" [ngModel]="selectedSeasonId()" [disabled]="isSaving()">
+            @for (s of saisons(); track s.idSaison) {
+            <option [value]="s.idSaison">{{ s.nomSaison }}</option>
+            }
+        </select>
+
+        <label for="matchStatus">Statut :</label>
+        <select id="matchStatus" (change)="onStatusChange($event)" [value]="selectedStatus()" [disabled]="isSaving()">
+            <option value="">Tous les statuts</option>
+            <option value="scheduled">Planifié</option>
+            <option value="in_progress">En cours</option>
+            <option value="played">Joué</option>
+            <option value="postponed">Reporté</option>
+            <option value="cancelled">Annulé</option>
+        </select>
+    </div>
+
+    @if (isLoading()) {
+    <div class="state-box loading-state">
+        <p>Chargement des matchs...</p>
+    </div>
+    } @else {
+    <div class="matchs-layout">
+        <!-- Liste -->
+        <section class="matches-list-section">
+            @if (matches().length === 0) {
+            <div class="state-box empty-state">
+                <p>Aucun match trouvé.</p>
+            </div>
+            } @else {
+            <ul class="matches-list">
+                @for (m of matches(); track m.idMatch) {
+                <li class="match-item" [class.selected]="selectedMatch()?.idMatch === m.idMatch"
+                    role="button" tabindex="0" [attr.aria-pressed]="selectedMatch()?.idMatch === m.idMatch"
+                    (keydown.enter)="selectMatch(m)" (keydown.space)="$event.preventDefault(); selectMatch(m)" (click)="selectMatch(m)">
+                    <span class="match-summary"><strong>{{ m.opponent }}</strong><span>{{ matchDateLabel(m.date) }} · {{ statusLabel(m.status) }}</span></span>
+                    <span class="match-score" aria-label="Score BMF puis adversaire">{{ m.scoreClub !== null ? m.scoreClub + ' – ' + m.scoreOpp : '—' }}</span>
+                </li>
+                }
+            </ul>
+            }
+        </section>
+
+        <!-- Fiche détail ou Formulaire de création/édition -->
+        <section class="match-detail-section">
+            @if (isLoadingDetail()) {
+            <div class="state-box loading-state" role="status">
+                <p>Chargement du détail du match...</p>
+            </div>
+            } @else if (canWrite() && (isCreating() || isEditing())) {
+            <form [formGroup]="matchForm" (ngSubmit)="saveMatch()" class="edit-form">
+                <h2>{{ isCreating() ? 'Créer un match' : 'Modifier le match' }}</h2>
+
+                <div class="form-group">
+                    <label>Date et Heure</label>
+                    <!-- Utilisation d'une saisie de date et heure adaptée (Point 6) -->
+                    <input type="datetime-local" formControlName="dateM" class="form-control" />
+                </div>
+
+                <div class="form-group">
+                    <label>Saison (Non modifiable)</label>
+                    <select formControlName="idSaison" class="form-control">
+                        @for (s of saisons(); track s.idSaison) {
+                            <option [value]="s.idSaison">{{ s.nomSaison }}</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Adversaire</label>
+                    <!-- Liste dynamique des adversaires (Points 2, 3, 4) -->
+                    <select formControlName="idOpp" class="form-control">
+                        <option [value]="null" disabled>Sélectionner un adversaire</option>
+                        @for (opp of opponents(); track opp.idOpp) {
+                            <option [value]="opp.idOpp">{{ opp.name }}</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Salle</label>
+                    <!-- Liste dynamique des stades (Points 2, 3, 4) -->
+                    <select formControlName="idStadium" class="form-control">
+                        <option [value]="null" disabled>Sélectionner une salle</option>
+                        @for (stadium of stadiums(); track stadium.idStadium) {
+                        <option [value]="stadium.idStadium">{{ stadium.name }}@if (stadium.town) { ({{ stadium.town }}) }</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Domicile / Extérieur</label>
+                    <select formControlName="homeAway" class="form-control">
+                        <option value="home">Domicile</option>
+                        <option value="away">Extérieur</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Statut</label>
+                    <select formControlName="matchStatus" class="form-control">
+                        <option value="scheduled">Planifié</option>
+                        <option value="in_progress">En cours</option>
+                        <option value="played">Joué</option>
+                        <option value="postponed">Reporté</option>
+                        <option value="cancelled">Annulé</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Score Club</label>
+                    <input type="number" formControlName="scoreClub" class="form-control" min="0" max="2147483647" />
+                </div>
+
+                <div class="form-group">
+                    <label>Score Adversaire</label>
+                    <input type="number" formControlName="scoreOpp" class="form-control" min="0" max="2147483647" />
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-success"
+                        [disabled]="matchForm.invalid || isSaving()">Enregistrer</button>
+                    <button type="button" class="btn btn-secondary" (click)="cancelForm()" [disabled]="isSaving()">Annuler</button>
+                </div>
+            </form>
+            } @else if (selectedMatch(); as m) {
+            <div class="detail-card">
+                <h2>Détail du match</h2>
+                <p><strong>Date :</strong> {{ matchDateLabel(m.date) }}</p>
+                <p><strong>Adversaire :</strong> {{ m.opponent }}</p>
+                <p><strong>Salle :</strong> {{ m.stadium }}</p>
+                <p><strong>Lieu :</strong> {{ locationLabel(m.location) }}</p>
+                <p><strong>Statut :</strong> {{ statusLabel(m.status) }}</p>
+                <p><strong>Score BMF / adversaire :</strong> {{ m.scoreClub ?? '—' }} / {{ m.scoreOpp ?? '—' }}</p>
+                <p><strong>Résultat :</strong> {{ resultLabel(m.result) }}</p>
+                <app-match-sheet [match]="m" (savingChange)="isSaving.set($event)" />
+                @if (canWrite()) {
+                    <button type="button" class="btn btn-primary" (click)="startEditing(m)" [disabled]="isSaving()">Modifier</button>
+                }
+            </div>
+            } @else {
+            <div class="state-box">
+                <p>Sélectionnez un match pour voir les détails.</p>
+            </div>
+            }
+        </section>
+    </div>
+    }
+</div>

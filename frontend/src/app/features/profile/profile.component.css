@@ -1,0 +1,14 @@
+.profile-page { max-width: 760px; margin: 0 auto; padding: 1.5rem; }
+.profile-page header, .profile-page form { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 1.25rem; }
+.profile-page header { margin-bottom: 1rem; }
+.profile-page h1 { margin: 0 0 .35rem; }
+.profile-page header p { margin: 0; color: #596273; }
+.profile-page form { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+.profile-page label { display: grid; gap: .35rem; font-weight: 600; }
+.profile-page input, .profile-page select { width: 100%; min-height: 2.6rem; padding: .5rem .65rem; border: 1px solid #b9c1ce; border-radius: 6px; font: inherit; }
+.actions { grid-column: 1 / -1; }
+.actions button { min-height: 2.7rem; padding: .55rem 1rem; border: 0; border-radius: 6px; background: #195a9b; color: #fff; font-weight: 700; cursor: pointer; }
+.actions button:disabled { opacity: .65; cursor: wait; }
+.notice { padding: .75rem 1rem; border-radius: 6px; }
+.notice.error { color: #8d1b1b; background: #fde8e8; }
+.notice.success { color: #155724; background: #e1f3e5; }

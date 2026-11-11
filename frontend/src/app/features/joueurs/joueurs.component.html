@@ -1,0 +1,223 @@
+<div class="joueurs-container">
+  <!-- 1. En-tête -->
+  <header class="page-header">
+    <h1>Gestion des joueurs</h1>
+    <p class="subtitle">Consulter et modifier les informations des joueurs du club</p>
+  </header>
+
+  <!-- Messages globaux de succès / erreur d'action -->
+  @if (successMessage()) {
+    <div class="alert alert-success">
+      <p>{{ successMessage() }}</p>
+    </div>
+  }
+
+  @if (actionErrorMessage()) {
+    <div class="alert alert-danger">
+      <p>{{ actionErrorMessage() }}</p>
+    </div>
+  }
+
+  <!-- Zone de chargement principal de la liste -->
+  @if (isLoading()) {
+    <div class="state-box loading-state">
+      <p>Chargement des joueurs en cours...</p>
+    </div>
+  } @else {
+    <div class="joueurs-layout">
+      <!-- 2. Liste des joueurs -->
+      <section class="players-list-section">
+        <h2>Liste des joueurs</h2>
+
+        @if (listErrorMessage()) {
+          <div class="alert alert-danger">
+            <p>{{ listErrorMessage() }}</p>
+          </div>
+        }
+
+        <!-- Affichage du message d'état vide uniquement si pas de chargement et pas d'erreur -->
+        @if (players().length === 0 && !listErrorMessage()) {
+          <div class="state-box empty-state">
+            <p>Aucun joueur disponible.</p>
+          </div>
+        } @else if (players().length > 0) {
+          <ul class="players-list">
+            @for (player of players(); track player.idUser) {
+              <li class="player-item" [class.selected]="selectedPlayer()?.idUser === player.idUser">
+                <div class="player-info">
+                  <span class="player-name">{{ userDisplayName(player) }}</span>
+                  <span class="player-position">
+                    @switch (player.position) {
+                      @case ('goalkeeper') { Gardien }
+                      @case ('defender') { Défenseur }
+                      @case ('winger') { Ailier }
+                      @case ('pivot') { Pivot }
+                      @default { Non renseigné }
+                    }
+                  </span>
+                </div>
+                <!-- Désactivation pendant l'édition, la sauvegarde ou un chargement de détails -->
+                <button 
+                  type="button" 
+                  class="btn btn-secondary" 
+                  (click)="selectPlayer(player)"
+                  [disabled]="isSaving() || isEditing() || isFetchingDetail()">
+                  Consulter
+                </button>
+              </li>
+            }
+          </ul>
+        }
+      </section>
+
+      <!-- 3. Fiche individuelle du joueur -->
+      @if (selectedPlayer(); as player) {
+        <section class="player-detail-section">
+          <h2>Fiche du joueur</h2>
+
+          @if (!isEditing()) {
+            <!-- 4.a Mode consultation -->
+            <div class="detail-card">
+              <div class="detail-grid">
+                <div class="detail-item">
+                  <span class="label">Prénom :</span>
+                  <span class="value">{{ player.firstName || 'Non renseigné' }}</span>
+                </div>
+                <div class="detail-item">
+                  <span class="label">Nom :</span>
+                  <span class="value">{{ player.lastName || 'Non renseigné' }}</span>
+                </div>
+                <div class="detail-item">
+                  <span class="label">Date de naissance :</span>
+                  <span class="value">{{ formatFrenchDate(player.birthdate) }}</span>
+                </div>
+                <div class="detail-item">
+                  <span class="label">Téléphone :</span>
+                  <span class="value">{{ player.phone || 'Non renseigné' }}</span>
+                </div>
+                <div class="detail-item">
+                  <span class="label">Poste :</span>
+                  <span class="value">
+                    @switch (player.position) {
+                      @case ('goalkeeper') { Gardien }
+                      @case ('defender') { Défenseur }
+                      @case ('winger') { Ailier }
+                      @case ('pivot') { Pivot }
+                      @default { Non renseigné }
+                    }
+                  </span>
+                </div>
+              </div>
+
+              <hr class="separator" />
+
+              <!-- Informations en lecture seule -->
+              <div class="readonly-grid">
+                <div class="detail-item readonly">
+                  <span class="label">Identifiant :</span>
+                  <span class="value">{{ player.idUser }}</span>
+                </div>
+                <div class="detail-item readonly">
+                  <span class="label">E-mail :</span>
+                  <span class="value">{{ player.email }}</span>
+                </div>
+                <div class="detail-item readonly">
+                  <span class="label">Username :</span>
+                  <span class="value">{{ player.username }}</span>
+                </div>
+              </div>
+
+              <div class="actions-bar">
+                <button 
+                  type="button" 
+                  class="btn btn-primary" 
+                  (click)="startEditing()"
+                  [disabled]="isFetchingDetail()">
+                  Modifier la fiche
+                </button>
+              </div>
+            </div>
+          } @else {
+            <!-- 4.b Mode modification -->
+            <form class="edit-form" (ngSubmit)="savePlayer()">
+              <div class="form-group">
+                <label for="firstName">Prénom</label>
+                <input 
+                  type="text" 
+                  id="firstName" 
+                  name="firstName" 
+                  maxlength="20"
+                  [(ngModel)]="editForm.firstName" 
+                  class="form-control" />
+              </div>
+
+              <div class="form-group">
+                <label for="lastName">Nom</label>
+                <input 
+                  type="text" 
+                  id="lastName" 
+                  name="lastName" 
+                  maxlength="20"
+                  [(ngModel)]="editForm.lastName" 
+                  class="form-control" />
+              </div>
+
+              <div class="form-group">
+                <label for="birthdate">Date de naissance</label>
+                <input 
+                  type="date" 
+                  id="birthdate" 
+                  name="birthdate" 
+                  [(ngModel)]="editForm.birthdate" 
+                  class="form-control" />
+              </div>
+
+              <div class="form-group">
+                <label for="position">Poste</label>
+                <select 
+                  id="position" 
+                  name="position" 
+                  [(ngModel)]="editForm.position" 
+                  class="form-control">
+                  <option [ngValue]="null">Non renseigné</option>
+                  <option value="goalkeeper">Gardien</option>
+                  <option value="defender">Défenseur</option>
+                  <option value="winger">Ailier</option>
+                  <option value="pivot">Pivot</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="phone">Téléphone</label>
+                <input 
+                  type="tel" 
+                  id="phone" 
+                  name="phone" 
+                  maxlength="30"
+                  [(ngModel)]="editForm.phone" 
+                  class="form-control" />
+              </div>
+
+              <!-- 4.c Actions du formulaire -->
+              <div class="form-actions">
+                <button 
+                  type="submit" 
+                  class="btn btn-success" 
+                  [disabled]="isSaving()">
+                  {{ isSaving() ? 'Enregistrement en cours…' : 'Enregistrer' }}
+                </button>
+                <button 
+                  type="button" 
+                  class="btn btn-secondary" 
+                  (click)="cancelEditing()" 
+                  [disabled]="isSaving()">
+                  Annuler
+                </button>
+              </div>
+            </form>
+          }
+        </section>
+      }
+    </div>
+  }
+</div>

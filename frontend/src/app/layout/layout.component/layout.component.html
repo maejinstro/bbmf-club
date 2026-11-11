@@ -1,0 +1,41 @@
+<header class="navbar">
+  <div class="logo">Club Web App</div>
+  <button type="button" class="menu-toggle" aria-controls="club-navigation"
+    [attr.aria-expanded]="menuOpen()" (click)="menuOpen.set(!menuOpen())">
+    {{ menuOpen() ? 'Fermer le menu' : 'Menu' }}
+  </button>
+
+  <nav id="club-navigation" class="nav-links" aria-label="Navigation principale"
+    [class.is-open]="menuOpen()" (click)="onNavigationClick($event)">
+    @if (authService.isAuthenticated()) {
+      <a routerLink="/dashboard" queryParamsHandling="preserve" routerLinkActive="active">Tableau de bord</a>
+      <a routerLink="/matchs" queryParamsHandling="preserve" routerLinkActive="active">Matchs</a>
+      <a routerLink="/club" routerLinkActive="active">Vie du club</a>
+      <a routerLink="/myProfile" routerLinkActive="active">Mon profil</a>
+
+      <!-- Lien Joueurs et Matchs conditionnel (admin, coach, staff, coach_player) -->
+      @if (authService.hasAnyRole(['admin', 'coach', 'staff', 'coach_player'])) {
+        <a routerLink="/joueurs" queryParamsHandling="preserve" routerLinkActive="active">Joueurs</a>
+        
+      }
+
+      <!-- Conditionnement de l'affichage de l'administration au rôle admin -->
+      @if (authService.hasRole('admin')) {
+        <a routerLink="/admin" routerLinkActive="active" class="admin-badge">Administration</a>
+      }
+
+      <div class="user-menu">
+        <!-- Affichage du nom de l'utilisateur connecté -->
+        <span>Bonjour, <strong>{{ authService.currentUser()?.username }}</strong></span>
+        <!-- Déclenchement de logout() -->
+        <button (click)="onLogout()" class="logout-btn">Déconnexion</button>
+      </div>
+    } @else {
+      <a routerLink="/login" routerLinkActive="active">Connexion</a>
+    }
+  </nav>
+</header>
+
+<main class="content-container">
+  <router-outlet></router-outlet>
+</main>

@@ -1,0 +1,73 @@
+name: clubwebapp
+services:
+  postgres:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: club_prod
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_ADMIN_PASSWORD:?Définir POSTGRES_ADMIN_PASSWORD}
+      CLUB_APP_PASSWORD: ${DB_PASSWORD:?Définir DB_PASSWORD}
+      TZ: Europe/Brussels
+    volumes:
+      - database:/var/lib/postgresql
+      - ./postgres-init.sh:/docker-entrypoint-initdb.d/010-club.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d club_prod"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [private]
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 3000
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USERNAME: club
+      DB_PASSWORD: ${DB_PASSWORD:?Définir DB_PASSWORD}
+      DB_DATABASE: club_prod
+      DB_SSL: "false"
+      JWT_SECRET: ${JWT_SECRET:?Définir JWT_SECRET}
+      FRONTEND_URL: https://${CLUB_DOMAIN:?Définir CLUB_DOMAIN}
+      CORS_ORIGINS: https://${CLUB_DOMAIN:?Définir CLUB_DOMAIN}
+      TRUST_PROXY_HOPS: 2
+      INITIAL_ADMIN_EMAIL: ${INITIAL_ADMIN_EMAIL:?Définir INITIAL_ADMIN_EMAIL}
+      INITIAL_ADMIN_USERNAME: ${INITIAL_ADMIN_USERNAME:?Définir INITIAL_ADMIN_USERNAME}
+      INITIAL_ADMIN_PASSWORD: ${INITIAL_ADMIN_PASSWORD:-}
+      INITIAL_SEASON: ${INITIAL_SEASON:-2026-2027}
+      ZEPTOMAIL_API_KEY: ${ZEPTOMAIL_API_KEY:-}
+      EMAIL_FROM: ${EMAIL_FROM:-}
+    networks: [private]
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on: [backend]
+    environment:
+      PORT: 80
+      BACKEND_URL: http://backend:3000
+    networks: [private]
+  https:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [frontend]
+    environment:
+      CLUB_DOMAIN: ${CLUB_DOMAIN:?Définir CLUB_DOMAIN}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile.production:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+      - caddy_config:/config
+    networks: [private]
+volumes:
+  database:
+  certificates:
+  caddy_config:
+networks:
+  private:

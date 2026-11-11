@@ -1,0 +1,46 @@
+<section class="club-page">
+  <h1>Vie du club</h1>
+  <label>Saison <select [(ngModel)]="seasonId" (ngModelChange)="load()">@for(s of seasons();track s.idSaison){<option [ngValue]="s.idSaison">{{s.year}}</option>}</select></label>
+  <nav class="tabs" aria-label="Rubriques du club">
+    <button (click)="tab='trainings'" [class.active]="tab==='trainings'">Entraînements</button>
+    <button (click)="tab='members'" [class.active]="tab==='members'">Cotisations et affiliations</button>
+    <button (click)="tab='info'" [class.active]="tab==='info'">Informations du club</button>
+    @if(staff()){<button (click)="tab='references'" [class.active]="tab==='references'">Adversaires et salles</button>}
+  </nav>
+  @if(error()){<p role="alert" class="error">{{error()}}</p>}
+  @if(success()){<p role="status" class="success">{{success()}}</p>}
+  @if(busy()){<p role="status">Chargement en cours…</p>}
+  @if(tab==='trainings'){
+    <div class="grid">
+      <article><h2>Séances</h2>
+        @for(t of trainings();track t.id_training){<div class="training"><button class="select" (click)="select(t)"><strong>{{t.name}}</strong><br>{{t.date_ | date:'dd/MM/yyyy HH:mm'}} · {{label(t.training_status)}}</button>@if(staff()){<button (click)="edit(t)">Modifier</button>}</div>}@empty{<p>Aucune séance pour cette saison.</p>}
+      </article>
+      <article>
+        @if(selected){<h2>Présences : {{selected.name}}</h2>
+          @for(a of attendance();track a.id_user){<div class="attendance"><span>{{name(a)}} — {{label(a.user_training_status)}}</span><div class="actions"><button [disabled]="busy()" (click)="setAttendance(a.id_user,'available')">Disponible</button><button [disabled]="busy()" (click)="setAttendance(a.id_user,'absent')">Absent</button>@if(staff()){<button [disabled]="busy()" (click)="setAttendance(a.id_user,'present')">Présent</button>}</div></div>}
+        }@else{<h2>Présences</h2><p>Sélectionne une séance pour consulter ou renseigner les présences.</p>}
+      </article>
+      @if(staff()){
+        <article><h2>{{editingId===null?'Nouvelle séance':'Modifier la séance'}}</h2><form #tf="ngForm" (ngSubmit)="saveTraining()">
+          <label>Nom<input required maxlength="100" name="name" [(ngModel)]="training.name"></label>
+          <label>Date et heure<input required type="datetime-local" name="date" [(ngModel)]="training.date"></label>
+          <label>Statut<select name="status" [(ngModel)]="training.status"><option value="scheduled">Programmée</option><option value="completed">Terminée</option><option value="cancelled">Annulée</option></select></label>
+          <div class="actions"><button type="submit" [disabled]="tf.invalid||busy()">Enregistrer la séance</button><button type="button" (click)="resetTraining()">Réinitialiser</button></div>
+        </form></article>
+      }
+    </div>
+  }
+  @if(tab==='members'){
+    <article><h2>Cotisations et affiliations</h2><div class="table-wrap"><table><thead><tr><th>Joueur</th><th>Montant</th><th>Paiement</th><th>Date</th><th>Affiliation</th><th>Statut</th>@if(admin()){<th>Gestion</th>}</tr></thead><tbody>@for(m of members();track m.id_user){<tr><td>{{name(m)}}</td><td>{{m.amount??0}} €</td><td>{{label(m.payment_status)}}</td><td>{{m.payment_date | date:'dd/MM/yyyy'}}</td><td>{{m.affiliation_number||'Non renseignée'}}</td><td>{{label(m.affiliation_status)}}</td>@if(admin()){<td><button (click)="editMember(m)">Gérer</button></td>}</tr>}@empty{<tr><td colspan="7">Aucune donnée pour ton compte.</td></tr>}</tbody></table></div></article>
+    @if(admin()&&selectedMember){<div class="grid"><article><h2>Cotisation : {{name(selectedMember)}}</h2><form #pf="ngForm" (ngSubmit)="savePayment()"><label>Montant en euros<input required type="number" min="0" max="99999999" step="0.01" name="amount" [(ngModel)]="payment.amount"></label><label>Statut<select name="status" [(ngModel)]="payment.status"><option value="unpaid">À payer</option><option value="paid">Payée</option></select></label><label>Date du paiement<input type="date" name="paymentDate" [required]="payment.status==='paid'" [(ngModel)]="payment.paymentDate"></label><button [disabled]="pf.invalid||busy()">Enregistrer la cotisation</button></form></article>
+    <article><h2>Affiliation : {{name(selectedMember)}}</h2><form #af="ngForm" (ngSubmit)="saveAffiliation()"><label>Numéro<input required maxlength="50" name="number" [(ngModel)]="affiliation.number"></label><label>Date<input required type="date" name="date" [(ngModel)]="affiliation.date"></label><label>Statut<select name="status" [(ngModel)]="affiliation.status"><option value="active">Active</option><option value="inactive">Inactive</option></select></label><button [disabled]="af.invalid||busy()">Enregistrer l'affiliation</button></form></article></div>}
+  }
+  @if(tab==='info'){
+    <article><h2>{{club.name||'Informations du club'}}</h2><form #cf="ngForm" (ngSubmit)="saveClub()"><fieldset [disabled]="!admin()||busy()">
+      <label>Nom<input required name="clubName" maxlength="100" [(ngModel)]="club.name"></label><label>Numéro d'enregistrement<input maxlength="50" name="registration" [(ngModel)]="club.registrationNumber"></label><label>Courriel<input required email type="email" name="email" [(ngModel)]="club.email"></label><label>Siège<input name="office" maxlength="255" [(ngModel)]="club.headOffice"></label><label>Président<input maxlength="100" name="president" [(ngModel)]="club.president"></label><label>Vice-président<input maxlength="100" name="vice" [(ngModel)]="club.vicePresident"></label><label>Couleur principale<input type="color" name="mainColor" [(ngModel)]="club.mainColor"></label><label>Couleur secondaire<input type="color" name="secondColor" [(ngModel)]="club.secondColor"></label>
+    </fieldset>@if(admin()){<button [disabled]="cf.invalid||busy()">Enregistrer le club</button>}</form></article>
+  }
+  @if(tab==='references'&&staff()){
+    <div class="grid"><article><h2>Ajouter un adversaire</h2><form #of="ngForm" (ngSubmit)="addOpponent()"><label>Nom<input required maxlength="100" name="opponent" [(ngModel)]="opponentName"></label><button [disabled]="of.invalid||busy()">Ajouter l'adversaire</button></form></article><article><h2>Ajouter une salle</h2><form #sf="ngForm" (ngSubmit)="addStadium()"><label>Nom<input required maxlength="100" name="stadium" [(ngModel)]="stadium.name"></label><label>Rue<input required maxlength="255" name="street" [(ngModel)]="stadium.street"></label><label>Ville<input required maxlength="100" name="town" [(ngModel)]="stadium.town"></label><label><input type="checkbox" name="parking" [(ngModel)]="stadium.parking"> Parking disponible</label><button [disabled]="sf.invalid||busy()">Ajouter la salle</button></form></article></div>
+  }
+</section>

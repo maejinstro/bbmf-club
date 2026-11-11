@@ -1,0 +1,27 @@
+<main class="profile-page">
+  <header>
+    <h1>Mon profil</h1>
+    <p>Ces informations sont facultatives et pourront être complétées ou modifiées plus tard.</p>
+  </header>
+  @if (loading()) { <p role="status">Chargement de votre fiche…</p> }
+  @if (error()) { <p class="notice error" role="alert">{{ error() }}</p> }
+  @if (success()) { <p class="notice success" role="status">{{ success() }}</p> }
+  @if (!loading()) {
+    <form (ngSubmit)="save()">
+      <label>Prénom<input name="firstName" [(ngModel)]="profile.firstName" maxlength="50" autocomplete="given-name"></label>
+      <label>Nom<input name="lastName" [(ngModel)]="profile.lastName" maxlength="50" autocomplete="family-name"></label>
+      <label>Date de naissance<input name="birthdate" [(ngModel)]="profile.birthdate" type="date"></label>
+      <label>Téléphone<input name="phone" [(ngModel)]="profile.phone" maxlength="30" type="tel" autocomplete="tel"></label>
+      <label>Poste
+        <select name="position" [(ngModel)]="profile.position">
+          <option value="">Non renseigné</option>
+          <option value="goalkeeper">Gardien</option>
+          <option value="defender">Défenseur</option>
+          <option value="winger">Ailier</option>
+          <option value="pivot">Pivot</option>
+        </select>
+      </label>
+      <div class="actions"><button type="submit" [disabled]="saving()">{{ saving() ? 'Enregistrement…' : 'Enregistrer ma fiche' }}</button></div>
+    </form>
+  }
+</main>

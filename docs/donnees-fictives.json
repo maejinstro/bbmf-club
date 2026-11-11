@@ -1,0 +1,3960 @@
+{
+  "users": [
+    {
+      "id_user": 1,
+      "email": "admin@club.example.test",
+      "username": "admin",
+      "last_name": "Martin",
+      "first_name": "Alex",
+      "birthdate": "1990-01-15",
+      "phone": "DEMO-001",
+      "position_": "Gardien",
+      "role": "admin",
+      "must_change_password": false
+    },
+    {
+      "id_user": 2,
+      "email": "coach@club.example.test",
+      "username": "coach",
+      "last_name": "Bernard",
+      "first_name": "Camille",
+      "birthdate": "1991-02-15",
+      "phone": "DEMO-002",
+      "position_": "Défenseur",
+      "role": "coach",
+      "must_change_password": false
+    },
+    {
+      "id_user": 3,
+      "email": "staff@club.example.test",
+      "username": "staff",
+      "last_name": "Laurent",
+      "first_name": "Robin",
+      "birthdate": "1992-03-15",
+      "phone": "DEMO-003",
+      "position_": "Milieu",
+      "role": "staff",
+      "must_change_password": false
+    },
+    {
+      "id_user": 4,
+      "email": "coach_player@club.example.test",
+      "username": "coach_player",
+      "last_name": "Dubois",
+      "first_name": "Charlie",
+      "birthdate": "1993-04-15",
+      "phone": "DEMO-004",
+      "position_": "Attaquant",
+      "role": "coach_player",
+      "must_change_password": false
+    },
+    {
+      "id_user": 5,
+      "email": "joueur01@club.example.test",
+      "username": "joueur01",
+      "last_name": "Lambert",
+      "first_name": "Noa",
+      "birthdate": "1994-05-15",
+      "phone": "DEMO-005",
+      "position_": "Gardien",
+      "role": "player",
+      "must_change_password": false
+    },
+    {
+      "id_user": 6,
+      "email": "joueur02@club.example.test",
+      "username": "joueur02",
+      "last_name": "Simon",
+      "first_name": "Sacha",
+      "birthdate": "1995-06-15",
+      "phone": "DEMO-006",
+      "position_": "Défenseur",
+      "role": "player",
+      "must_change_password": false
+    },
+    {
+      "id_user": 7,
+      "email": "joueur03@club.example.test",
+      "username": "joueur03",
+      "last_name": "Michel",
+      "first_name": "Eden",
+      "birthdate": "1996-07-15",
+      "phone": "DEMO-007",
+      "position_": "Milieu",
+      "role": "player",
+      "must_change_password": false
+    },
+    {
+      "id_user": 8,
+      "email": "joueur04@club.example.test",
+      "username": "joueur04",
+      "last_name": "Thomas",
+      "first_name": "Lou",
+      "birthdate": "1997-08-15",
+      "phone": "DEMO-008",
+      "position_": "Attaquant",
+      "role": "player",
+      "must_change_password": false
+    },
+    {
+      "id_user": 9,
+      "email": "joueur05@club.example.test",
+      "username": "joueur05",
+      "last_name": "Robert",
+      "first_name": "Sam",
+      "birthdate": "1998-09-15",
+      "phone": "DEMO-009",
+      "position_": "Gardien",
+      "role": "player",
+      "must_change_password": false
+    },
+    {
+      "id_user": 10,
+      "email": "joueur06@club.example.test",
+      "username": "joueur06",
+      "last_name": "Richard",
+      "first_name": "Luca",
+      "birthdate": "1999-01-15",
+      "phone": "DEMO-010",
+      "position_": "Défenseur",
+      "role": "player",
+      "must_change_password": false
+    },
+    {
+      "id_user": 11,
+      "email": "joueur07@club.example.test",
+      "username": "joueur07",
+      "last_name": "Petit",
+      "first_name": "Malo",
+      "birthdate": "1990-02-15",
+      "phone": "DEMO-011",
+      "position_": "Milieu",
+      "role": "player",
+      "must_change_password": false
+    },
+    {
+      "id_user": 12,
+      "email": "joueur08@club.example.test",
+      "username": "joueur08",
+      "last_name": "Moreau",
+      "first_name": "Elie",
+      "birthdate": "1991-03-15",
+      "phone": "DEMO-012",
+      "position_": "Attaquant",
+      "role": "player",
+      "must_change_password": false
+    },
+    {
+      "id_user": 13,
+      "email": "joueur09@club.example.test",
+      "username": "joueur09",
+      "last_name": "David",
+      "first_name": "Nino",
+      "birthdate": "1992-04-15",
+      "phone": "DEMO-013",
+      "position_": "Gardien",
+      "role": "player",
+      "must_change_password": false
+    },
+    {
+      "id_user": 14,
+      "email": "joueur10@club.example.test",
+      "username": "joueur10",
+      "last_name": "Leroy",
+      "first_name": "Remy",
+      "birthdate": "1993-05-15",
+      "phone": "DEMO-014",
+      "position_": "Défenseur",
+      "role": "player",
+      "must_change_password": false
+    },
+    {
+      "id_user": 15,
+      "email": "joueur11@club.example.test",
+      "username": "joueur11",
+      "last_name": "Roux",
+      "first_name": "Yann",
+      "birthdate": "1994-06-15",
+      "phone": "DEMO-015",
+      "position_": "Milieu",
+      "role": "player",
+      "must_change_password": false
+    },
+    {
+      "id_user": 16,
+      "email": "joueur12@club.example.test",
+      "username": "joueur12",
+      "last_name": "Fontaine",
+      "first_name": "Max",
+      "birthdate": "1995-07-15",
+      "phone": "DEMO-016",
+      "position_": "Attaquant",
+      "role": "player",
+      "must_change_password": false
+    },
+    {
+      "id_user": 17,
+      "email": "joueur13@club.example.test",
+      "username": "joueur13",
+      "last_name": "Chevalier",
+      "first_name": "Theo",
+      "birthdate": "1996-08-15",
+      "phone": "DEMO-017",
+      "position_": "Gardien",
+      "role": "player",
+      "must_change_password": false
+    },
+    {
+      "id_user": 18,
+      "email": "joueur14@club.example.test",
+      "username": "joueur14",
+      "last_name": "Francois",
+      "first_name": "Leo",
+      "birthdate": "1997-09-15",
+      "phone": "DEMO-018",
+      "position_": "Défenseur",
+      "role": "player",
+      "must_change_password": false
+    },
+    {
+      "id_user": 19,
+      "email": "joueur15@club.example.test",
+      "username": "joueur15",
+      "last_name": "Legrand",
+      "first_name": "Tom",
+      "birthdate": "1998-01-15",
+      "phone": "DEMO-019",
+      "position_": "Milieu",
+      "role": "player",
+      "must_change_password": false
+    },
+    {
+      "id_user": 20,
+      "email": "joueur16@club.example.test",
+      "username": "joueur16",
+      "last_name": "Garnier",
+      "first_name": "Jules",
+      "birthdate": "1999-02-15",
+      "phone": "DEMO-020",
+      "position_": "Attaquant",
+      "role": "player",
+      "must_change_password": false
+    }
+  ],
+  "saisons": [
+    {
+      "id_saison": 1,
+      "year_": "2026-2027",
+      "is_current": true
+    },
+    {
+      "id_saison": 2,
+      "year_": "2025-2026",
+      "is_current": false
+    }
+  ],
+  "mainclub": [
+    {
+      "id_club": 1,
+      "name": "BMF Bruxelles - Démonstration",
+      "registration_number": "DEMO-529",
+      "email_club": "contact@club.example.test",
+      "head_office": "Adresse fictive, Bruxelles",
+      "president_name": "Alex Martin",
+      "vice_president_name": "Camille Bernard",
+      "main_color_hex": "#dd0031",
+      "second_color_hex": "#ffffff"
+    }
+  ],
+  "opponents": [
+    {
+      "id_opp": 1,
+      "name": "FC Horizon (fictif)"
+    },
+    {
+      "id_opp": 2,
+      "name": "Union des Pins (fictif)"
+    },
+    {
+      "id_opp": 3,
+      "name": "Sporting Atlas (fictif)"
+    },
+    {
+      "id_opp": 4,
+      "name": "Racing Aurore (fictif)"
+    },
+    {
+      "id_opp": 5,
+      "name": "Étoile du Parc (fictif)"
+    },
+    {
+      "id_opp": 6,
+      "name": "Olympique Rivage (fictif)"
+    }
+  ],
+  "stadium": [
+    {
+      "id_stadium": 1,
+      "name": "Salle Démo 1",
+      "street": "Rue fictive 1",
+      "town": "Bruxelles (démonstration)",
+      "parking": true
+    },
+    {
+      "id_stadium": 2,
+      "name": "Salle Démo 2",
+      "street": "Rue fictive 2",
+      "town": "Bruxelles (démonstration)",
+      "parking": false
+    },
+    {
+      "id_stadium": 3,
+      "name": "Salle Démo 3",
+      "street": "Rue fictive 3",
+      "town": "Bruxelles (démonstration)",
+      "parking": true
+    }
+  ],
+  "matchs": [
+    {
+      "id_match": 1,
+      "date_m": "2026-09-12T20:00:00",
+      "score_club": 2,
+      "score_opp": 1,
+      "match_status": "played",
+      "home_away": "home",
+      "id_saison": 1,
+      "id_opp": 1,
+      "id_stadium": 1
+    },
+    {
+      "id_match": 2,
+      "date_m": "2026-09-25T21:00:00",
+      "score_club": 1,
+      "score_opp": 1,
+      "match_status": "played",
+      "home_away": "away",
+      "id_saison": 1,
+      "id_opp": 2,
+      "id_stadium": 2
+    },
+    {
+      "id_match": 3,
+      "date_m": "2026-10-10T20:00:00",
+      "score_club": 0,
+      "score_opp": 3,
+      "match_status": "played",
+      "home_away": "home",
+      "id_saison": 1,
+      "id_opp": 3,
+      "id_stadium": 3
+    },
+    {
+      "id_match": 4,
+      "date_m": "2026-10-23T21:00:00",
+      "score_club": 4,
+      "score_opp": 2,
+      "match_status": "played",
+      "home_away": "away",
+      "id_saison": 1,
+      "id_opp": 4,
+      "id_stadium": 1
+    },
+    {
+      "id_match": 5,
+      "date_m": "2026-11-20T20:00:00",
+      "score_club": null,
+      "score_opp": null,
+      "match_status": "scheduled",
+      "home_away": "home",
+      "id_saison": 1,
+      "id_opp": 5,
+      "id_stadium": 2
+    },
+    {
+      "id_match": 6,
+      "date_m": "2026-12-04T21:00:00",
+      "score_club": null,
+      "score_opp": null,
+      "match_status": "scheduled",
+      "home_away": "away",
+      "id_saison": 1,
+      "id_opp": 6,
+      "id_stadium": 3
+    },
+    {
+      "id_match": 7,
+      "date_m": "2027-01-15T20:00:00",
+      "score_club": null,
+      "score_opp": null,
+      "match_status": "scheduled",
+      "home_away": "home",
+      "id_saison": 1,
+      "id_opp": 1,
+      "id_stadium": 1
+    },
+    {
+      "id_match": 8,
+      "date_m": "2027-02-05T21:00:00",
+      "score_club": null,
+      "score_opp": null,
+      "match_status": "scheduled",
+      "home_away": "away",
+      "id_saison": 1,
+      "id_opp": 2,
+      "id_stadium": 2
+    },
+    {
+      "id_match": 9,
+      "date_m": "2025-10-10T20:00:00",
+      "score_club": 3,
+      "score_opp": 1,
+      "match_status": "played",
+      "home_away": "home",
+      "id_saison": 2,
+      "id_opp": 3,
+      "id_stadium": 3
+    },
+    {
+      "id_match": 10,
+      "date_m": "2026-03-20T21:00:00",
+      "score_club": 1,
+      "score_opp": 2,
+      "match_status": "played",
+      "home_away": "away",
+      "id_saison": 2,
+      "id_opp": 4,
+      "id_stadium": 1
+    }
+  ],
+  "match_sheets": [
+    {
+      "id_user": 4,
+      "id_match": 1,
+      "player_note": null,
+      "player_goals": 2,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 5,
+      "id_match": 1,
+      "player_note": 3.25,
+      "player_goals": 0,
+      "player_assists": 2,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 6,
+      "id_match": 1,
+      "player_note": 3.5,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 7,
+      "id_match": 1,
+      "player_note": 3.75,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 8,
+      "id_match": 1,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 1,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 9,
+      "id_match": 1,
+      "player_note": 3,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 10,
+      "id_match": 1,
+      "player_note": 3.25,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 11,
+      "id_match": 1,
+      "player_note": 3.5,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 12,
+      "id_match": 1,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 13,
+      "id_match": 1,
+      "player_note": 4,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 14,
+      "id_match": 1,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 15,
+      "id_match": 1,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 16,
+      "id_match": 1,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 17,
+      "id_match": 1,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 18,
+      "id_match": 1,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 19,
+      "id_match": 1,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 20,
+      "id_match": 1,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 4,
+      "id_match": 2,
+      "player_note": null,
+      "player_goals": 1,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 5,
+      "id_match": 2,
+      "player_note": 3.25,
+      "player_goals": 0,
+      "player_assists": 1,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 6,
+      "id_match": 2,
+      "player_note": 3.5,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 7,
+      "id_match": 2,
+      "player_note": 3.75,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 8,
+      "id_match": 2,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 1,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 9,
+      "id_match": 2,
+      "player_note": 3,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 10,
+      "id_match": 2,
+      "player_note": 3.25,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 11,
+      "id_match": 2,
+      "player_note": 3.5,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 12,
+      "id_match": 2,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 13,
+      "id_match": 2,
+      "player_note": 4,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 14,
+      "id_match": 2,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 15,
+      "id_match": 2,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 16,
+      "id_match": 2,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 17,
+      "id_match": 2,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 18,
+      "id_match": 2,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 19,
+      "id_match": 2,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 20,
+      "id_match": 2,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 4,
+      "id_match": 3,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 5,
+      "id_match": 3,
+      "player_note": 3.25,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 6,
+      "id_match": 3,
+      "player_note": 3.5,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 7,
+      "id_match": 3,
+      "player_note": 3.75,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 8,
+      "id_match": 3,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 1,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 9,
+      "id_match": 3,
+      "player_note": 3,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 10,
+      "id_match": 3,
+      "player_note": 3.25,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 11,
+      "id_match": 3,
+      "player_note": 3.5,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 12,
+      "id_match": 3,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 13,
+      "id_match": 3,
+      "player_note": 4,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 14,
+      "id_match": 3,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 15,
+      "id_match": 3,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 16,
+      "id_match": 3,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 17,
+      "id_match": 3,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 18,
+      "id_match": 3,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 19,
+      "id_match": 3,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 20,
+      "id_match": 3,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 4,
+      "id_match": 4,
+      "player_note": null,
+      "player_goals": 4,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 5,
+      "id_match": 4,
+      "player_note": 3.25,
+      "player_goals": 0,
+      "player_assists": 4,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 6,
+      "id_match": 4,
+      "player_note": 3.5,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 7,
+      "id_match": 4,
+      "player_note": 3.75,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 8,
+      "id_match": 4,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 1,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 9,
+      "id_match": 4,
+      "player_note": 3,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 10,
+      "id_match": 4,
+      "player_note": 3.25,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 11,
+      "id_match": 4,
+      "player_note": 3.5,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 12,
+      "id_match": 4,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 13,
+      "id_match": 4,
+      "player_note": 4,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 14,
+      "id_match": 4,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 15,
+      "id_match": 4,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 16,
+      "id_match": 4,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 17,
+      "id_match": 4,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 18,
+      "id_match": 4,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 19,
+      "id_match": 4,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 20,
+      "id_match": 4,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 4,
+      "id_match": 5,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 5,
+      "id_match": 5,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 6,
+      "id_match": 5,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 7,
+      "id_match": 5,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 8,
+      "id_match": 5,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 9,
+      "id_match": 5,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 10,
+      "id_match": 5,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 11,
+      "id_match": 5,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 12,
+      "id_match": 5,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 13,
+      "id_match": 5,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 14,
+      "id_match": 5,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 15,
+      "id_match": 5,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 16,
+      "id_match": 5,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 17,
+      "id_match": 5,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 18,
+      "id_match": 5,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 19,
+      "id_match": 5,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 20,
+      "id_match": 5,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 4,
+      "id_match": 6,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 5,
+      "id_match": 6,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 6,
+      "id_match": 6,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 7,
+      "id_match": 6,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 8,
+      "id_match": 6,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 9,
+      "id_match": 6,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 10,
+      "id_match": 6,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 11,
+      "id_match": 6,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 12,
+      "id_match": 6,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 13,
+      "id_match": 6,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 14,
+      "id_match": 6,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 15,
+      "id_match": 6,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 16,
+      "id_match": 6,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 17,
+      "id_match": 6,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 18,
+      "id_match": 6,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 19,
+      "id_match": 6,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 20,
+      "id_match": 6,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 4,
+      "id_match": 7,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 5,
+      "id_match": 7,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 6,
+      "id_match": 7,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 7,
+      "id_match": 7,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 8,
+      "id_match": 7,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 9,
+      "id_match": 7,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 10,
+      "id_match": 7,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 11,
+      "id_match": 7,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 12,
+      "id_match": 7,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 13,
+      "id_match": 7,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 14,
+      "id_match": 7,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 15,
+      "id_match": 7,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 16,
+      "id_match": 7,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 17,
+      "id_match": 7,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 18,
+      "id_match": 7,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 19,
+      "id_match": 7,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 20,
+      "id_match": 7,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 4,
+      "id_match": 8,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 5,
+      "id_match": 8,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 6,
+      "id_match": 8,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 7,
+      "id_match": 8,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 8,
+      "id_match": 8,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 9,
+      "id_match": 8,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 10,
+      "id_match": 8,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 11,
+      "id_match": 8,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 12,
+      "id_match": 8,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 13,
+      "id_match": 8,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 14,
+      "id_match": 8,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 15,
+      "id_match": 8,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 16,
+      "id_match": 8,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 17,
+      "id_match": 8,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 18,
+      "id_match": 8,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 19,
+      "id_match": 8,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 20,
+      "id_match": 8,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 4,
+      "id_match": 9,
+      "player_note": null,
+      "player_goals": 3,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 5,
+      "id_match": 9,
+      "player_note": 3.25,
+      "player_goals": 0,
+      "player_assists": 3,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 6,
+      "id_match": 9,
+      "player_note": 3.5,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 7,
+      "id_match": 9,
+      "player_note": 3.75,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 8,
+      "id_match": 9,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 1,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 9,
+      "id_match": 9,
+      "player_note": 3,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 10,
+      "id_match": 9,
+      "player_note": 3.25,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 11,
+      "id_match": 9,
+      "player_note": 3.5,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 12,
+      "id_match": 9,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 13,
+      "id_match": 9,
+      "player_note": 4,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 14,
+      "id_match": 9,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 15,
+      "id_match": 9,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 16,
+      "id_match": 9,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 17,
+      "id_match": 9,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 18,
+      "id_match": 9,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 19,
+      "id_match": 9,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 20,
+      "id_match": 9,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 4,
+      "id_match": 10,
+      "player_note": null,
+      "player_goals": 1,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 5,
+      "id_match": 10,
+      "player_note": 3.25,
+      "player_goals": 0,
+      "player_assists": 1,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 6,
+      "id_match": 10,
+      "player_note": 3.5,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 7,
+      "id_match": 10,
+      "player_note": 3.75,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 8,
+      "id_match": 10,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 1,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 9,
+      "id_match": 10,
+      "player_note": 3,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 10,
+      "id_match": 10,
+      "player_note": 3.25,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 11,
+      "id_match": 10,
+      "player_note": 3.5,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 12,
+      "id_match": 10,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 13,
+      "id_match": 10,
+      "player_note": 4,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 40,
+      "availability_status": "available",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 14,
+      "id_match": 10,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 15,
+      "id_match": 10,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 16,
+      "id_match": 10,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 17,
+      "id_match": 10,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 18,
+      "id_match": 10,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 19,
+      "id_match": 10,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    },
+    {
+      "id_user": 20,
+      "id_match": 10,
+      "player_note": null,
+      "player_goals": 0,
+      "player_assists": 0,
+      "playtime": 0,
+      "availability_status": "absent",
+      "c_yellow": 0,
+      "c_red": 0,
+      "injury": false,
+      "mvp_rank": null
+    }
+  ],
+  "trainings": [
+    {
+      "id_training": 1,
+      "name": "Séance 1 - Technique",
+      "date_": "2026-10-05T19:00:00",
+      "training_status": "completed",
+      "id_saison": 1
+    },
+    {
+      "id_training": 2,
+      "name": "Séance 2 - Tactique",
+      "date_": "2026-10-10T19:00:00",
+      "training_status": "completed",
+      "id_saison": 1
+    },
+    {
+      "id_training": 3,
+      "name": "Séance 3 - Technique",
+      "date_": "2026-10-15T19:00:00",
+      "training_status": "completed",
+      "id_saison": 1
+    },
+    {
+      "id_training": 4,
+      "name": "Séance 4 - Tactique",
+      "date_": "2026-10-20T19:00:00",
+      "training_status": "completed",
+      "id_saison": 1
+    },
+    {
+      "id_training": 5,
+      "name": "Séance 5 - Technique",
+      "date_": "2026-12-01T19:00:00",
+      "training_status": "scheduled",
+      "id_saison": 1
+    },
+    {
+      "id_training": 6,
+      "name": "Séance 6 - Tactique",
+      "date_": "2026-12-08T19:00:00",
+      "training_status": "scheduled",
+      "id_saison": 1
+    },
+    {
+      "id_training": 7,
+      "name": "Séance 7 - Technique",
+      "date_": "2026-12-15T19:00:00",
+      "training_status": "scheduled",
+      "id_saison": 1
+    },
+    {
+      "id_training": 8,
+      "name": "Séance 8 - Tactique",
+      "date_": "2026-12-22T19:00:00",
+      "training_status": "scheduled",
+      "id_saison": 1
+    }
+  ],
+  "training_attendance": [
+    {
+      "id_user": 4,
+      "id_training": 1,
+      "user_training_status": "absent"
+    },
+    {
+      "id_user": 5,
+      "id_training": 1,
+      "user_training_status": "present"
+    },
+    {
+      "id_user": 6,
+      "id_training": 1,
+      "user_training_status": "present"
+    },
+    {
+      "id_user": 7,
+      "id_training": 1,
+      "user_training_status": "present"
+    },
+    {
+      "id_user": 8,
+      "id_training": 1,
+      "user_training_status": "present"
+    },
+    {
+      "id_user": 9,
+      "id_training": 1,
+      "user_training_status": "absent"
+    },
+    {
+      "id_user": 10,
+      "id_training": 1,
+      "user_training_status": "present"
+    },
+    {
+      "id_user": 11,
+      "id_training": 1,
+      "user_training_status": "present"
+    },
+    {
+      "id_user": 12,
+      "id_training": 1,
+      "user_training_status": "present"
+    },
+    {
+      "id_user": 13,
+      "id_training": 1,
+      "user_training_status": "present"
+    },
+    {
+      "id_user": 14,
+      "id_training": 1,
+      "user_training_status": "absent"
+    },
+    {
+      "id_user": 15,
+      "id_training": 1,
+      "user_training_status": "present"
+    },
+    {
+      "id_user": 16,
+      "id_training": 1,
+      "user_training_status": "present"
+    },
+    {
+      "id_user": 17,
+      "id_training": 1,
+      "user_training_status": "present"
+    },
+    {
+      "id_user": 18,
+      "id_training": 1,
+      "user_training_status": "present"
+    },
+    {
+      "id_user": 19,
+      "id_training": 1,
+      "user_training_status": "absent"
+    },
+    {
+      "id_user": 20,
+      "id_training": 1,
+      "user_training_status": "present"
+    },
+    {
+      "id_user": 4,
+      "id_training": 2,
+      "user_training_status": "absent"
+    },
+    {
+      "id_user": 5,
+      "id_training": 2,
+      "user_training_status": "present"
+    },
+    {
+      "id_user": 6,
+      "id_training": 2,
+      "user_training_status": "present"
+    },
+    {
+      "id_user": 7,
+      "id_training": 2,
+      "user_training_status": "present"
+    },
+    {
+      "id_user": 8,
+      "id_training": 2,
+      "user_training_status": "present"
+    },
+    {
+      "id_user": 9,
+      "id_training": 2,
+      "user_training_status": "absent"
+    },
+    {
+      "id_user": 10,
+      "id_training": 2,
+      "user_training_status": "present"
+    },
+    {
+      "id_user": 11,
+      "id_training": 2,
+      "user_training_status": "present"
+    },
+    {
+      "id_user": 12,
+      "id_training": 2,
+      "user_training_status": "present"
+    },
+    {
+      "id_user": 13,
+      "id_training": 2,
+      "user_training_status": "present"
+    },
+    {
+      "id_user": 14,
+      "id_training": 2,
+      "user_training_status": "absent"
+    },
+    {
+      "id_user": 15,
+      "id_training": 2,
+      "user_training_status": "present"
+    },
+    {
+      "id_user": 16,
+      "id_training": 2,
+      "user_training_status": "present"
+    },
+    {
+      "id_user": 17,
+      "id_training": 2,
+      "user_training_status": "present"
+    },
+    {
+      "id_user": 18,
+      "id_training": 2,
+      "user_training_status": "present"
+    },
+    {
+      "id_user": 19,
+      "id_training": 2,
+      "user_training_status": "absent"
+    },
+    {
+      "id_user": 20,
+      "id_training": 2,
+      "user_training_status": "present"
+    },
+    {
+      "id_user": 4,
+      "id_training": 3,
+      "user_training_status": "absent"
+    },
+    {
+      "id_user": 5,
+      "id_training": 3,
+      "user_training_status": "present"
+    },
+    {
+      "id_user": 6,
+      "id_training": 3,
+      "user_training_status": "present"
+    },
+    {
+      "id_user": 7,
+      "id_training": 3,
+      "user_training_status": "present"
+    },
+    {
+      "id_user": 8,
+      "id_training": 3,
+      "user_training_status": "present"
+    },
+    {
+      "id_user": 9,
+      "id_training": 3,
+      "user_training_status": "absent"
+    },
+    {
+      "id_user": 10,
+      "id_training": 3,
+      "user_training_status": "present"
+    },
+    {
+      "id_user": 11,
+      "id_training": 3,
+      "user_training_status": "present"
+    },
+    {
+      "id_user": 12,
+      "id_training": 3,
+      "user_training_status": "present"
+    },
+    {
+      "id_user": 13,
+      "id_training": 3,
+      "user_training_status": "present"
+    },
+    {
+      "id_user": 14,
+      "id_training": 3,
+      "user_training_status": "absent"
+    },
+    {
+      "id_user": 15,
+      "id_training": 3,
+      "user_training_status": "present"
+    },
+    {
+      "id_user": 16,
+      "id_training": 3,
+      "user_training_status": "present"
+    },
+    {
+      "id_user": 17,
+      "id_training": 3,
+      "user_training_status": "present"
+    },
+    {
+      "id_user": 18,
+      "id_training": 3,
+      "user_training_status": "present"
+    },
+    {
+      "id_user": 19,
+      "id_training": 3,
+      "user_training_status": "absent"
+    },
+    {
+      "id_user": 20,
+      "id_training": 3,
+      "user_training_status": "present"
+    },
+    {
+      "id_user": 4,
+      "id_training": 4,
+      "user_training_status": "absent"
+    },
+    {
+      "id_user": 5,
+      "id_training": 4,
+      "user_training_status": "present"
+    },
+    {
+      "id_user": 6,
+      "id_training": 4,
+      "user_training_status": "present"
+    },
+    {
+      "id_user": 7,
+      "id_training": 4,
+      "user_training_status": "present"
+    },
+    {
+      "id_user": 8,
+      "id_training": 4,
+      "user_training_status": "present"
+    },
+    {
+      "id_user": 9,
+      "id_training": 4,
+      "user_training_status": "absent"
+    },
+    {
+      "id_user": 10,
+      "id_training": 4,
+      "user_training_status": "present"
+    },
+    {
+      "id_user": 11,
+      "id_training": 4,
+      "user_training_status": "present"
+    },
+    {
+      "id_user": 12,
+      "id_training": 4,
+      "user_training_status": "present"
+    },
+    {
+      "id_user": 13,
+      "id_training": 4,
+      "user_training_status": "present"
+    },
+    {
+      "id_user": 14,
+      "id_training": 4,
+      "user_training_status": "absent"
+    },
+    {
+      "id_user": 15,
+      "id_training": 4,
+      "user_training_status": "present"
+    },
+    {
+      "id_user": 16,
+      "id_training": 4,
+      "user_training_status": "present"
+    },
+    {
+      "id_user": 17,
+      "id_training": 4,
+      "user_training_status": "present"
+    },
+    {
+      "id_user": 18,
+      "id_training": 4,
+      "user_training_status": "present"
+    },
+    {
+      "id_user": 19,
+      "id_training": 4,
+      "user_training_status": "absent"
+    },
+    {
+      "id_user": 20,
+      "id_training": 4,
+      "user_training_status": "present"
+    },
+    {
+      "id_user": 4,
+      "id_training": 5,
+      "user_training_status": "absent"
+    },
+    {
+      "id_user": 5,
+      "id_training": 5,
+      "user_training_status": "available"
+    },
+    {
+      "id_user": 6,
+      "id_training": 5,
+      "user_training_status": "available"
+    },
+    {
+      "id_user": 7,
+      "id_training": 5,
+      "user_training_status": "available"
+    },
+    {
+      "id_user": 8,
+      "id_training": 5,
+      "user_training_status": "available"
+    },
+    {
+      "id_user": 9,
+      "id_training": 5,
+      "user_training_status": "absent"
+    },
+    {
+      "id_user": 10,
+      "id_training": 5,
+      "user_training_status": "available"
+    },
+    {
+      "id_user": 11,
+      "id_training": 5,
+      "user_training_status": "available"
+    },
+    {
+      "id_user": 12,
+      "id_training": 5,
+      "user_training_status": "available"
+    },
+    {
+      "id_user": 13,
+      "id_training": 5,
+      "user_training_status": "available"
+    },
+    {
+      "id_user": 14,
+      "id_training": 5,
+      "user_training_status": "absent"
+    },
+    {
+      "id_user": 15,
+      "id_training": 5,
+      "user_training_status": "available"
+    },
+    {
+      "id_user": 16,
+      "id_training": 5,
+      "user_training_status": "available"
+    },
+    {
+      "id_user": 17,
+      "id_training": 5,
+      "user_training_status": "available"
+    },
+    {
+      "id_user": 18,
+      "id_training": 5,
+      "user_training_status": "available"
+    },
+    {
+      "id_user": 19,
+      "id_training": 5,
+      "user_training_status": "absent"
+    },
+    {
+      "id_user": 20,
+      "id_training": 5,
+      "user_training_status": "available"
+    },
+    {
+      "id_user": 4,
+      "id_training": 6,
+      "user_training_status": "absent"
+    },
+    {
+      "id_user": 5,
+      "id_training": 6,
+      "user_training_status": "available"
+    },
+    {
+      "id_user": 6,
+      "id_training": 6,
+      "user_training_status": "available"
+    },
+    {
+      "id_user": 7,
+      "id_training": 6,
+      "user_training_status": "available"
+    },
+    {
+      "id_user": 8,
+      "id_training": 6,
+      "user_training_status": "available"
+    },
+    {
+      "id_user": 9,
+      "id_training": 6,
+      "user_training_status": "absent"
+    },
+    {
+      "id_user": 10,
+      "id_training": 6,
+      "user_training_status": "available"
+    },
+    {
+      "id_user": 11,
+      "id_training": 6,
+      "user_training_status": "available"
+    },
+    {
+      "id_user": 12,
+      "id_training": 6,
+      "user_training_status": "available"
+    },
+    {
+      "id_user": 13,
+      "id_training": 6,
+      "user_training_status": "available"
+    },
+    {
+      "id_user": 14,
+      "id_training": 6,
+      "user_training_status": "absent"
+    },
+    {
+      "id_user": 15,
+      "id_training": 6,
+      "user_training_status": "available"
+    },
+    {
+      "id_user": 16,
+      "id_training": 6,
+      "user_training_status": "available"
+    },
+    {
+      "id_user": 17,
+      "id_training": 6,
+      "user_training_status": "available"
+    },
+    {
+      "id_user": 18,
+      "id_training": 6,
+      "user_training_status": "available"
+    },
+    {
+      "id_user": 19,
+      "id_training": 6,
+      "user_training_status": "absent"
+    },
+    {
+      "id_user": 20,
+      "id_training": 6,
+      "user_training_status": "available"
+    },
+    {
+      "id_user": 4,
+      "id_training": 7,
+      "user_training_status": "absent"
+    },
+    {
+      "id_user": 5,
+      "id_training": 7,
+      "user_training_status": "available"
+    },
+    {
+      "id_user": 6,
+      "id_training": 7,
+      "user_training_status": "available"
+    },
+    {
+      "id_user": 7,
+      "id_training": 7,
+      "user_training_status": "available"
+    },
+    {
+      "id_user": 8,
+      "id_training": 7,
+      "user_training_status": "available"
+    },
+    {
+      "id_user": 9,
+      "id_training": 7,
+      "user_training_status": "absent"
+    },
+    {
+      "id_user": 10,
+      "id_training": 7,
+      "user_training_status": "available"
+    },
+    {
+      "id_user": 11,
+      "id_training": 7,
+      "user_training_status": "available"
+    },
+    {
+      "id_user": 12,
+      "id_training": 7,
+      "user_training_status": "available"
+    },
+    {
+      "id_user": 13,
+      "id_training": 7,
+      "user_training_status": "available"
+    },
+    {
+      "id_user": 14,
+      "id_training": 7,
+      "user_training_status": "absent"
+    },
+    {
+      "id_user": 15,
+      "id_training": 7,
+      "user_training_status": "available"
+    },
+    {
+      "id_user": 16,
+      "id_training": 7,
+      "user_training_status": "available"
+    },
+    {
+      "id_user": 17,
+      "id_training": 7,
+      "user_training_status": "available"
+    },
+    {
+      "id_user": 18,
+      "id_training": 7,
+      "user_training_status": "available"
+    },
+    {
+      "id_user": 19,
+      "id_training": 7,
+      "user_training_status": "absent"
+    },
+    {
+      "id_user": 20,
+      "id_training": 7,
+      "user_training_status": "available"
+    },
+    {
+      "id_user": 4,
+      "id_training": 8,
+      "user_training_status": "absent"
+    },
+    {
+      "id_user": 5,
+      "id_training": 8,
+      "user_training_status": "available"
+    },
+    {
+      "id_user": 6,
+      "id_training": 8,
+      "user_training_status": "available"
+    },
+    {
+      "id_user": 7,
+      "id_training": 8,
+      "user_training_status": "available"
+    },
+    {
+      "id_user": 8,
+      "id_training": 8,
+      "user_training_status": "available"
+    },
+    {
+      "id_user": 9,
+      "id_training": 8,
+      "user_training_status": "absent"
+    },
+    {
+      "id_user": 10,
+      "id_training": 8,
+      "user_training_status": "available"
+    },
+    {
+      "id_user": 11,
+      "id_training": 8,
+      "user_training_status": "available"
+    },
+    {
+      "id_user": 12,
+      "id_training": 8,
+      "user_training_status": "available"
+    },
+    {
+      "id_user": 13,
+      "id_training": 8,
+      "user_training_status": "available"
+    },
+    {
+      "id_user": 14,
+      "id_training": 8,
+      "user_training_status": "absent"
+    },
+    {
+      "id_user": 15,
+      "id_training": 8,
+      "user_training_status": "available"
+    },
+    {
+      "id_user": 16,
+      "id_training": 8,
+      "user_training_status": "available"
+    },
+    {
+      "id_user": 17,
+      "id_training": 8,
+      "user_training_status": "available"
+    },
+    {
+      "id_user": 18,
+      "id_training": 8,
+      "user_training_status": "available"
+    },
+    {
+      "id_user": 19,
+      "id_training": 8,
+      "user_training_status": "absent"
+    },
+    {
+      "id_user": 20,
+      "id_training": 8,
+      "user_training_status": "available"
+    }
+  ],
+  "membership": [
+    {
+      "id_membership": 1,
+      "id_user": 4,
+      "id_saison": 1,
+      "amount": 150,
+      "status": "unpaid",
+      "payment_date": null
+    },
+    {
+      "id_membership": 2,
+      "id_user": 5,
+      "id_saison": 1,
+      "amount": 150,
+      "status": "paid",
+      "payment_date": "2026-09-01"
+    },
+    {
+      "id_membership": 3,
+      "id_user": 6,
+      "id_saison": 1,
+      "amount": 150,
+      "status": "paid",
+      "payment_date": "2026-09-01"
+    },
+    {
+      "id_membership": 4,
+      "id_user": 7,
+      "id_saison": 1,
+      "amount": 150,
+      "status": "unpaid",
+      "payment_date": null
+    },
+    {
+      "id_membership": 5,
+      "id_user": 8,
+      "id_saison": 1,
+      "amount": 150,
+      "status": "paid",
+      "payment_date": "2026-09-01"
+    },
+    {
+      "id_membership": 6,
+      "id_user": 9,
+      "id_saison": 1,
+      "amount": 150,
+      "status": "paid",
+      "payment_date": "2026-09-01"
+    },
+    {
+      "id_membership": 7,
+      "id_user": 10,
+      "id_saison": 1,
+      "amount": 150,
+      "status": "unpaid",
+      "payment_date": null
+    },
+    {
+      "id_membership": 8,
+      "id_user": 11,
+      "id_saison": 1,
+      "amount": 150,
+      "status": "paid",
+      "payment_date": "2026-09-01"
+    },
+    {
+      "id_membership": 9,
+      "id_user": 12,
+      "id_saison": 1,
+      "amount": 150,
+      "status": "paid",
+      "payment_date": "2026-09-01"
+    },
+    {
+      "id_membership": 10,
+      "id_user": 13,
+      "id_saison": 1,
+      "amount": 150,
+      "status": "unpaid",
+      "payment_date": null
+    },
+    {
+      "id_membership": 11,
+      "id_user": 14,
+      "id_saison": 1,
+      "amount": 150,
+      "status": "paid",
+      "payment_date": "2026-09-01"
+    },
+    {
+      "id_membership": 12,
+      "id_user": 15,
+      "id_saison": 1,
+      "amount": 150,
+      "status": "paid",
+      "payment_date": "2026-09-01"
+    },
+    {
+      "id_membership": 13,
+      "id_user": 16,
+      "id_saison": 1,
+      "amount": 150,
+      "status": "unpaid",
+      "payment_date": null
+    },
+    {
+      "id_membership": 14,
+      "id_user": 17,
+      "id_saison": 1,
+      "amount": 150,
+      "status": "paid",
+      "payment_date": "2026-09-01"
+    },
+    {
+      "id_membership": 15,
+      "id_user": 18,
+      "id_saison": 1,
+      "amount": 150,
+      "status": "paid",
+      "payment_date": "2026-09-01"
+    },
+    {
+      "id_membership": 16,
+      "id_user": 19,
+      "id_saison": 1,
+      "amount": 150,
+      "status": "unpaid",
+      "payment_date": null
+    },
+    {
+      "id_membership": 17,
+      "id_user": 20,
+      "id_saison": 1,
+      "amount": 150,
+      "status": "paid",
+      "payment_date": "2026-09-01"
+    },
+    {
+      "id_membership": 18,
+      "id_user": 4,
+      "id_saison": 2,
+      "amount": 150,
+      "status": "paid",
+      "payment_date": "2025-09-01"
+    },
+    {
+      "id_membership": 19,
+      "id_user": 5,
+      "id_saison": 2,
+      "amount": 150,
+      "status": "paid",
+      "payment_date": "2025-09-01"
+    },
+    {
+      "id_membership": 20,
+      "id_user": 6,
+      "id_saison": 2,
+      "amount": 150,
+      "status": "paid",
+      "payment_date": "2025-09-01"
+    },
+    {
+      "id_membership": 21,
+      "id_user": 7,
+      "id_saison": 2,
+      "amount": 150,
+      "status": "paid",
+      "payment_date": "2025-09-01"
+    },
+    {
+      "id_membership": 22,
+      "id_user": 8,
+      "id_saison": 2,
+      "amount": 150,
+      "status": "paid",
+      "payment_date": "2025-09-01"
+    },
+    {
+      "id_membership": 23,
+      "id_user": 9,
+      "id_saison": 2,
+      "amount": 150,
+      "status": "paid",
+      "payment_date": "2025-09-01"
+    },
+    {
+      "id_membership": 24,
+      "id_user": 10,
+      "id_saison": 2,
+      "amount": 150,
+      "status": "paid",
+      "payment_date": "2025-09-01"
+    },
+    {
+      "id_membership": 25,
+      "id_user": 11,
+      "id_saison": 2,
+      "amount": 150,
+      "status": "paid",
+      "payment_date": "2025-09-01"
+    },
+    {
+      "id_membership": 26,
+      "id_user": 12,
+      "id_saison": 2,
+      "amount": 150,
+      "status": "paid",
+      "payment_date": "2025-09-01"
+    },
+    {
+      "id_membership": 27,
+      "id_user": 13,
+      "id_saison": 2,
+      "amount": 150,
+      "status": "paid",
+      "payment_date": "2025-09-01"
+    },
+    {
+      "id_membership": 28,
+      "id_user": 14,
+      "id_saison": 2,
+      "amount": 150,
+      "status": "paid",
+      "payment_date": "2025-09-01"
+    },
+    {
+      "id_membership": 29,
+      "id_user": 15,
+      "id_saison": 2,
+      "amount": 150,
+      "status": "paid",
+      "payment_date": "2025-09-01"
+    },
+    {
+      "id_membership": 30,
+      "id_user": 16,
+      "id_saison": 2,
+      "amount": 150,
+      "status": "paid",
+      "payment_date": "2025-09-01"
+    },
+    {
+      "id_membership": 31,
+      "id_user": 17,
+      "id_saison": 2,
+      "amount": 150,
+      "status": "paid",
+      "payment_date": "2025-09-01"
+    },
+    {
+      "id_membership": 32,
+      "id_user": 18,
+      "id_saison": 2,
+      "amount": 150,
+      "status": "paid",
+      "payment_date": "2025-09-01"
+    },
+    {
+      "id_membership": 33,
+      "id_user": 19,
+      "id_saison": 2,
+      "amount": 150,
+      "status": "paid",
+      "payment_date": "2025-09-01"
+    },
+    {
+      "id_membership": 34,
+      "id_user": 20,
+      "id_saison": 2,
+      "amount": 150,
+      "status": "paid",
+      "payment_date": "2025-09-01"
+    }
+  ],
+  "affiliations": [
+    {
+      "id_affiliation": 1,
+      "id_user": 4,
+      "id_saison": 1,
+      "affiliation_number": "DEMO-1-001",
+      "status": "inactive",
+      "affiliation_date": "2026-09-01"
+    },
+    {
+      "id_affiliation": 2,
+      "id_user": 5,
+      "id_saison": 1,
+      "affiliation_number": "DEMO-1-002",
+      "status": "active",
+      "affiliation_date": "2026-09-01"
+    },
+    {
+      "id_affiliation": 3,
+      "id_user": 6,
+      "id_saison": 1,
+      "affiliation_number": "DEMO-1-003",
+      "status": "active",
+      "affiliation_date": "2026-09-01"
+    },
+    {
+      "id_affiliation": 4,
+      "id_user": 7,
+      "id_saison": 1,
+      "affiliation_number": "DEMO-1-004",
+      "status": "active",
+      "affiliation_date": "2026-09-01"
+    },
+    {
+      "id_affiliation": 5,
+      "id_user": 8,
+      "id_saison": 1,
+      "affiliation_number": "DEMO-1-005",
+      "status": "active",
+      "affiliation_date": "2026-09-01"
+    },
+    {
+      "id_affiliation": 6,
+      "id_user": 9,
+      "id_saison": 1,
+      "affiliation_number": "DEMO-1-006",
+      "status": "active",
+      "affiliation_date": "2026-09-01"
+    },
+    {
+      "id_affiliation": 7,
+      "id_user": 10,
+      "id_saison": 1,
+      "affiliation_number": "DEMO-1-007",
+      "status": "active",
+      "affiliation_date": "2026-09-01"
+    },
+    {
+      "id_affiliation": 8,
+      "id_user": 11,
+      "id_saison": 1,
+      "affiliation_number": "DEMO-1-008",
+      "status": "inactive",
+      "affiliation_date": "2026-09-01"
+    },
+    {
+      "id_affiliation": 9,
+      "id_user": 12,
+      "id_saison": 1,
+      "affiliation_number": "DEMO-1-009",
+      "status": "active",
+      "affiliation_date": "2026-09-01"
+    },
+    {
+      "id_affiliation": 10,
+      "id_user": 13,
+      "id_saison": 1,
+      "affiliation_number": "DEMO-1-010",
+      "status": "active",
+      "affiliation_date": "2026-09-01"
+    },
+    {
+      "id_affiliation": 11,
+      "id_user": 14,
+      "id_saison": 1,
+      "affiliation_number": "DEMO-1-011",
+      "status": "active",
+      "affiliation_date": "2026-09-01"
+    },
+    {
+      "id_affiliation": 12,
+      "id_user": 15,
+      "id_saison": 1,
+      "affiliation_number": "DEMO-1-012",
+      "status": "active",
+      "affiliation_date": "2026-09-01"
+    },
+    {
+      "id_affiliation": 13,
+      "id_user": 16,
+      "id_saison": 1,
+      "affiliation_number": "DEMO-1-013",
+      "status": "active",
+      "affiliation_date": "2026-09-01"
+    },
+    {
+      "id_affiliation": 14,
+      "id_user": 17,
+      "id_saison": 1,
+      "affiliation_number": "DEMO-1-014",
+      "status": "active",
+      "affiliation_date": "2026-09-01"
+    },
+    {
+      "id_affiliation": 15,
+      "id_user": 18,
+      "id_saison": 1,
+      "affiliation_number": "DEMO-1-015",
+      "status": "inactive",
+      "affiliation_date": "2026-09-01"
+    },
+    {
+      "id_affiliation": 16,
+      "id_user": 19,
+      "id_saison": 1,
+      "affiliation_number": "DEMO-1-016",
+      "status": "active",
+      "affiliation_date": "2026-09-01"
+    },
+    {
+      "id_affiliation": 17,
+      "id_user": 20,
+      "id_saison": 1,
+      "affiliation_number": "DEMO-1-017",
+      "status": "active",
+      "affiliation_date": "2026-09-01"
+    },
+    {
+      "id_affiliation": 18,
+      "id_user": 4,
+      "id_saison": 2,
+      "affiliation_number": "DEMO-2-001",
+      "status": "inactive",
+      "affiliation_date": "2025-09-01"
+    },
+    {
+      "id_affiliation": 19,
+      "id_user": 5,
+      "id_saison": 2,
+      "affiliation_number": "DEMO-2-002",
+      "status": "active",
+      "affiliation_date": "2025-09-01"
+    },
+    {
+      "id_affiliation": 20,
+      "id_user": 6,
+      "id_saison": 2,
+      "affiliation_number": "DEMO-2-003",
+      "status": "active",
+      "affiliation_date": "2025-09-01"
+    },
+    {
+      "id_affiliation": 21,
+      "id_user": 7,
+      "id_saison": 2,
+      "affiliation_number": "DEMO-2-004",
+      "status": "active",
+      "affiliation_date": "2025-09-01"
+    },
+    {
+      "id_affiliation": 22,
+      "id_user": 8,
+      "id_saison": 2,
+      "affiliation_number": "DEMO-2-005",
+      "status": "active",
+      "affiliation_date": "2025-09-01"
+    },
+    {
+      "id_affiliation": 23,
+      "id_user": 9,
+      "id_saison": 2,
+      "affiliation_number": "DEMO-2-006",
+      "status": "active",
+      "affiliation_date": "2025-09-01"
+    },
+    {
+      "id_affiliation": 24,
+      "id_user": 10,
+      "id_saison": 2,
+      "affiliation_number": "DEMO-2-007",
+      "status": "active",
+      "affiliation_date": "2025-09-01"
+    },
+    {
+      "id_affiliation": 25,
+      "id_user": 11,
+      "id_saison": 2,
+      "affiliation_number": "DEMO-2-008",
+      "status": "inactive",
+      "affiliation_date": "2025-09-01"
+    },
+    {
+      "id_affiliation": 26,
+      "id_user": 12,
+      "id_saison": 2,
+      "affiliation_number": "DEMO-2-009",
+      "status": "active",
+      "affiliation_date": "2025-09-01"
+    },
+    {
+      "id_affiliation": 27,
+      "id_user": 13,
+      "id_saison": 2,
+      "affiliation_number": "DEMO-2-010",
+      "status": "active",
+      "affiliation_date": "2025-09-01"
+    },
+    {
+      "id_affiliation": 28,
+      "id_user": 14,
+      "id_saison": 2,
+      "affiliation_number": "DEMO-2-011",
+      "status": "active",
+      "affiliation_date": "2025-09-01"
+    },
+    {
+      "id_affiliation": 29,
+      "id_user": 15,
+      "id_saison": 2,
+      "affiliation_number": "DEMO-2-012",
+      "status": "active",
+      "affiliation_date": "2025-09-01"
+    },
+    {
+      "id_affiliation": 30,
+      "id_user": 16,
+      "id_saison": 2,
+      "affiliation_number": "DEMO-2-013",
+      "status": "active",
+      "affiliation_date": "2025-09-01"
+    },
+    {
+      "id_affiliation": 31,
+      "id_user": 17,
+      "id_saison": 2,
+      "affiliation_number": "DEMO-2-014",
+      "status": "active",
+      "affiliation_date": "2025-09-01"
+    },
+    {
+      "id_affiliation": 32,
+      "id_user": 18,
+      "id_saison": 2,
+      "affiliation_number": "DEMO-2-015",
+      "status": "inactive",
+      "affiliation_date": "2025-09-01"
+    },
+    {
+      "id_affiliation": 33,
+      "id_user": 19,
+      "id_saison": 2,
+      "affiliation_number": "DEMO-2-016",
+      "status": "active",
+      "affiliation_date": "2025-09-01"
+    },
+    {
+      "id_affiliation": 34,
+      "id_user": 20,
+      "id_saison": 2,
+      "affiliation_number": "DEMO-2-017",
+      "status": "active",
+      "affiliation_date": "2025-09-01"
+    }
+  ],
+  "standing": [
+    {
+      "id_standing": 1,
+      "id_club": 1,
+      "id_saison": 1,
+      "match_played": 4,
+      "win": 2,
+      "draw": 1,
+      "lose": 1,
+      "points": 7,
+      "goal_scored": 7,
+      "goal_conceded": 7,
+      "goal_diff": 0,
+      "ranking_position": null
+    },
+    {
+      "id_standing": 2,
+      "id_club": 1,
+      "id_saison": 2,
+      "match_played": 2,
+      "win": 1,
+      "draw": 0,
+      "lose": 1,
+      "points": 3,
+      "goal_scored": 4,
+      "goal_conceded": 3,
+      "goal_diff": 1,
+      "ranking_position": null
+    }
+  ]
+}

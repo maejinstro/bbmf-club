@@ -1,0 +1,22 @@
+:host { display: block; min-height: 100vh; background: #f4f6f8; color: #17202a; }
+.public-page { max-width: 1000px; margin: 0 auto; padding: 24px; }
+.public-header { display: flex; justify-content: space-between; align-items: center; padding: 12px 0 28px; }
+.brand { color: #17202a; font-weight: 800; text-decoration: none; font-size: 1.15rem; }
+.login-link { border-radius: 8px; padding: 10px 16px; background: #153d2b; color: white; text-decoration: none; font-weight: 700; }
+.intro { padding: 24px 0 32px; }
+.eyebrow { color: #33744f; font-size: .8rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+h1 { margin: 8px 0; font-size: clamp(2rem, 5vw, 3.5rem); }
+.intro > p:last-child { color: #5d6872; }
+.match-list { display: grid; gap: 12px; }
+.match-card { display: grid; grid-template-columns: 110px 1fr auto; gap: 20px; align-items: center; padding: 20px; border: 1px solid #e1e6e9; border-radius: 12px; background: white; }
+.match-date { display: grid; gap: 4px; }
+.match-date span, .match-info p, address { color: #65717a; font-size: .9rem; font-style: normal; }
+.status { color: #33744f; font-size: .75rem; font-weight: 700; text-transform: uppercase; }
+.score { margin: 8px 0 4px; color: #153d2b; font-size: 1.45rem; font-weight: 800; }
+h2 { margin: 6px 0; font-size: 1.2rem; }
+h2 span { color: #74808a; }
+.match-info p { margin: 0; }
+.season { color: #66727c; font-size: .85rem; }
+.state { margin: 12px 0; padding: 18px; border-radius: 10px; background: white; }
+.error { color: #9c2c2c; }
+@media (max-width: 600px) { .public-page { padding: 16px; } .match-card { grid-template-columns: 1fr; gap: 10px; } .season { display: none; } }

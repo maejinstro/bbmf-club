@@ -1,0 +1,41 @@
+<main class="public-page">
+  <header class="public-header">
+    <a class="brand" routerLink="/calendrier">BMF Bruxelles</a>
+    <a class="login-link" routerLink="/login">Espace équipe</a>
+  </header>
+
+  <section class="intro">
+    <p class="eyebrow">BMF Bruxelles</p>
+    <h1>Calendrier des matchs</h1>
+    <p>Retrouvez les prochaines rencontres et les résultats publiés du club.</p>
+  </section>
+
+  @if (errorMessage()) {
+    <p class="state error" role="alert">{{ errorMessage() }}</p>
+  } @else if (loading()) {
+    <p class="state" role="status">Chargement du calendrier…</p>
+  } @else if (matches().length === 0) {
+    <p class="state">Aucun match n’est encore publié.</p>
+  } @else {
+    <section class="match-list" aria-label="Matchs publiés">
+      @for (match of matches(); track match.idMatch) {
+        <article class="match-card">
+          <div class="match-date">
+            <strong>{{ match.date | date: 'dd/MM/yyyy' }}</strong>
+            <span>{{ match.date | date: 'HH:mm' }}</span>
+          </div>
+          <div class="match-info">
+            <span class="status">{{ statusLabel(match.status) }}</span>
+            <h2>{{ match.homeTeam }} <span>–</span> {{ match.awayTeam }}</h2>
+            @if (match.status === 'played' && match.homeScore !== null && match.awayScore !== null) {
+              <p class="score" aria-label="Score final">{{ match.homeScore }} – {{ match.awayScore }}</p>
+            }
+            <p>{{ match.venue || 'Lieu à confirmer' }}</p>
+            @if (match.address) { <address>{{ match.address }}</address> }
+          </div>
+          @if (match.season) { <span class="season">{{ match.season }}</span> }
+        </article>
+      }
+    </section>
+  }
+</main>

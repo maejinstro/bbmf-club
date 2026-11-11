@@ -1,0 +1,64 @@
+<main class="admin-page">
+  <header><h1>Administration</h1><p>Gérer les membres, leurs droits et les saisons du club.</p></header>
+  @if (error()) { <p class="notice error" role="alert">{{ error() }}</p> }
+  @if (success()) { <p class="notice success" role="status">{{ success() }}</p> }
+  @if (pendingAction; as action) {
+    <section class="confirmation" tabindex="-1" role="alertdialog" aria-labelledby="confirmation-title">
+      <h2 id="confirmation-title">Confirmer la modification</h2><p>{{ action.text }}</p>
+      <button type="button" (click)="confirm()" [disabled]="saving()">Confirmer</button>
+      <button type="button" class="secondary" (click)="pendingAction = null">Annuler</button>
+    </section>
+  }
+  <fieldset [disabled]="saving() || loading() || !!pendingAction">
+    <section class="panel">
+      <div class="section-heading"><h2>Utilisateurs</h2><button type="button" class="secondary" (click)="load()">Actualiser</button></div>
+      <label for="user-search">Rechercher un membre</label><input id="user-search" [(ngModel)]="search" placeholder="Nom, identifiant ou e-mail" type="search">
+      @if (loading()) { <p role="status">Chargement…</p> }
+      <ul class="members">
+        @for (user of filteredUsers(); track user.idUser) {
+          <li><div><strong>{{ userDisplayName(user) }}</strong><span>{{ user.username }} · {{ roleLabel(user.role) }}</span><span>{{ user.email }}</span></div><button type="button" (click)="edit(user)" [attr.aria-label]="'Modifier ' + user.username">Modifier</button></li>
+        } @empty { @if (!loading()) { <li>Aucun utilisateur trouvé.</li> } }
+      </ul>
+    </section>
+    @if (selectedId !== null) {
+      <section class="panel"><h2>Modifier la fiche</h2>
+        <form #profileForm="ngForm" (ngSubmit)="saveProfile()" class="form-grid">
+          <label>Identifiant<input name="username" [(ngModel)]="profile.username" required maxlength="50"></label>
+          <label>E-mail<input name="email" [(ngModel)]="profile.email" required type="email" email maxlength="255"></label>
+          <label>Prénom<input name="firstName" [(ngModel)]="profile.firstName" maxlength="50"></label>
+          <label>Nom<input name="lastName" [(ngModel)]="profile.lastName" maxlength="50"></label>
+          <label>Date de naissance<input name="birthdate" [(ngModel)]="profile.birthdate" type="date"></label>
+          <label>Téléphone<input name="phone" [(ngModel)]="profile.phone" maxlength="30" type="tel"></label>
+          <label>Poste<select name="position" [(ngModel)]="profile.position"><option value="">Non renseigné</option><option value="goalkeeper">Gardien</option><option value="defender">Défenseur</option><option value="winger">Ailier</option><option value="pivot">Pivot</option></select></label>
+          <div class="actions"><button type="submit" [disabled]="profileForm.invalid">Enregistrer la fiche</button><button class="secondary" type="button" (click)="selectedId = null">Fermer</button></div>
+        </form>
+        <form (ngSubmit)="askRoleChange()" class="role-form"><label for="user-role">Rôle</label><select id="user-role" name="role" [(ngModel)]="selectedRole">@for (role of roles; track role) { <option [value]="role">{{ roleLabel(role) }}</option> }</select><button type="submit">Modifier le rôle</button><p>Le dernier administrateur conserve obligatoirement son rôle.</p></form>
+      </section>
+    }
+    <section class="panel"><h2>Créer et inviter un joueur</h2>
+      <form #createForm="ngForm" (ngSubmit)="createUser()" class="form-grid">
+        <label>Nouvel identifiant<input name="newUsername" [(ngModel)]="newUser.username" required maxlength="50" autocomplete="off"></label>
+        <label>Nouvel e-mail<input name="newEmail" [(ngModel)]="newUser.email" required type="email" email maxlength="255"></label>
+        <label>Prénom<input name="newFirstName" [(ngModel)]="newUser.firstName" maxlength="50"></label>
+        <label>Nom<input name="newLastName" [(ngModel)]="newUser.lastName" maxlength="50"></label>
+        <p>Le joueur recevra un lien à usage unique valable 30 minutes pour définir son mot de passe. Il pourra compléter sa fiche plus tard.</p>
+        <div class="actions"><button type="submit" [disabled]="createForm.invalid">Créer le compte et envoyer l’invitation</button></div>
+      </form>
+    </section>
+    <section class="panel"><div class="section-heading"><div><h2>Demandes de réinitialisation à traiter</h2><p>Le lien est normalement envoyé automatiquement. Les demandes listées ici correspondent aux échecs d’envoi et peuvent recevoir un lien de secours.</p></div><button type="button" class="secondary" (click)="loadPasswordResetRequests()">Actualiser</button></div>
+      <ul class="members">@for (request of passwordResetRequests(); track request.idRequest) {
+        <li><div><strong>{{ request.username }}</strong><span>{{ request.email }}</span><span>Demande du {{ request.createdAt | date:'short' }}</span></div><button type="button" (click)="generatePasswordResetLink(request)">Générer un lien de secours</button></li>
+      } @empty { <li>Aucune demande chargée. Utilisez « Actualiser » pour vérifier.</li> }</ul>
+      @if (generatedResetLink(); as generated) { <div class="reset-link"><label for="generated-reset-link">Lien temporaire pour l’administrateur</label><input id="generated-reset-link" [value]="generated.resetUrl" readonly><p>Expire le {{ generated.expiresAt | date:'short' }}. Ce lien donne accès à la réinitialisation du compte.</p><button type="button" class="secondary" (click)="copyResetLink()">Copier le lien</button></div> }
+    </section>
+    <section class="panel"><h2>Saisons</h2>
+      <ul class="members">@for (season of seasons(); track season.idSaison) {
+        <li><strong>{{ season.year }} @if (season.isCurrent) { <span class="badge">Courante</span> }</strong><div class="actions"><button type="button" class="secondary" (click)="editSeason(season)">Renommer</button>@if (!season.isCurrent) { <button type="button" (click)="askCurrentSeason(season)">Définir courante</button> }</div></li>
+      }</ul>
+      <form #seasonForm="ngForm" (ngSubmit)="saveSeason()" class="season-form">
+        <label for="season-year">{{ seasonId === null ? 'Nouvelle saison' : 'Renommer la saison' }}</label><input id="season-year" name="year" [(ngModel)]="seasonYear" required pattern="[0-9]{4}-[0-9]{4}" placeholder="2027-2028" maxlength="9">
+        <button type="submit" [disabled]="seasonForm.invalid">{{ seasonId === null ? 'Créer la saison' : 'Enregistrer la saison' }}</button><button type="button" class="secondary" (click)="resetSeason()">Annuler</button>
+      </form>
+    </section>
+  </fieldset>
+</main>
