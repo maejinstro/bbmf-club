@@ -9,7 +9,14 @@
   padding-left: env(safe-area-inset-left, 0px);
 }
 
-.content {
+/* Retain document scrolling and Angular route destruction during migration.
+   Ionic's default absolute .ion-page layout requires an ion-content otherwise. */
+ion-app.club-shell {
+  position: relative;
+  inset: auto;
+  contain: none;
+  justify-content: normal;
+  user-select: text;
   flex: 1;
   min-width: 0;
   display: flex;

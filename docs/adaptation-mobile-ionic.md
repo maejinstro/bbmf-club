@@ -1,5 +1,45 @@
 # Adaptation mobile progressive — 12 novembre 2026
 
+## État courant : premier socle Ionic intégré
+
+Après le push utilisateur du commit fa014e9, les dépendances ont été installées :
+@ionic/angular 9.0.11, @capacitor/core et @capacitor/cli 8.6.0. Les métadonnées locales
+d'Ionic déclarent Angular >=18, RxJS >=7.5 et Zone >=0.13 : le projet respecte ces
+plages. Les exports publics v9 diffèrent de certains exemples de documentation v8.
+
+Implémentation : provideIonicAngular depuis @ionic/angular/provide, IonApp depuis
+@ionic/angular/ion-app, CSS core Ionic uniquement. Pas de reset ou de typographie
+Ionic ajoutés. Le shell reste dans le flux du document (position relative,
+contain:none) pour garder le défilement existant, le header/footer et les écrans.
+Les router-outlet Angular et leur destruction de vues sont conservés. Aucun backend,
+cookie, rôle ou formulaire métier modifié. Le test du shell vérifie ses enfants
+avec l'initialisation Ionic réelle dans TestBed.
+
+Les avertissements npm install-scripts n'ont pas été approuvés globalement : les
+compilations et tests fonctionnent avec l'installation présente. L'annonce npm
+« 0 vulnerabilities » fournie par l'utilisateur est un résultat d'audit à cet instant,
+pas une garantie de sécurité exhaustive.
+
+Le budget initial reste inchangé : environ 597 ko bruts, 159 ko estimés en transfert,
+contre 437 ko avant intégration. Avertissement 500 ko dépassé ; plafond bloquant 1 Mo
+respecté. Optimisation à évaluer avant diffusion mobile.
+
+Recette visuelle non validée : serveur de développement lancé sur 127.0.0.1:4401,
+mais navigation du navigateur refusée par ERR_CONNECTION_TIMED_OUT. Ce port est réservé
+à l'inspection de l'interface ; pour la recette métier utiliser le port local 4400
+prévu par public/config.js ou configurer explicitement l'API de test.
+La présence d'Ionic et la compilation ne prouvent ni un rendu identique ni une session
+native fonctionnelle. Android/iOS, bouton Retour natif et push restent à réaliser.
+
+Les sections suivantes conservent le plan et les points de contrôle antérieurs ;
+les mentions d'absence d'Ionic/npm correspondent à l'état avant installation.
+
+Validation finale de ce lot : compilations production web et mobile réussies,
+34 tests Angular réussis sur 34 avec l'initialisation Ionic ; cohérence des
+manifestes et lockfile vérifiée. La CLI Capacitor locale répond à cap ls, mais
+indique que la liste des plugins web n'est pas disponible ; aucune plateforme
+native installée ou compilée. Fiabilité Z pour ces commandes ; rendu non validé.
+
 ## 0. Mise à jour Node.js demandée le même jour
 
 ### Résultat actualisé — 12 novembre 2026, après installation utilisateur
@@ -94,7 +134,8 @@ Vérifier la compatibilité Angular 22 et installer une version précise avec lo
 sans --force ni --legacy-peer-deps. Vérifier également les versions compatibles de
 @capacitor/core, @capacitor/cli, @capacitor/android et @capacitor/ios.
 
-Ajouter provideIonicAngular et IonApp depuis @ionic/angular/standalone.
+Socle réalisé avec les exports publics Ionic 9 : provideIonicAngular depuis
+@ionic/angular/provide et IonApp depuis @ionic/angular/ion-app.
 Importer uniquement le CSS Ionic nécessaire et vérifier l'effet de core.css sur le
 scroll et la hauteur ; ne pas ajouter automatiquement les resets/typographies qui
 écraseraient les styles du club. Conserver les router-outlet Angular lors du premier
