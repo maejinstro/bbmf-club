@@ -37,5 +37,5 @@
 </header>
 
 <main class="content-container">
-  <router-outlet></router-outlet>
+  @if (authService.isAuthenticated()) {<router-outlet></router-outlet>}
 </main>

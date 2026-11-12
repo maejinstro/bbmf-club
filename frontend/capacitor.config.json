@@ -1,5 +1,10 @@
 {
   "appId": "be.bbmf.club",
   "appName": "BBMF Club",
-  "webDir": "dist/mobile/browser"
+  "webDir": "dist/mobile/browser",
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  }
 }

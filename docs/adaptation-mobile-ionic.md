@@ -1,4 +1,81 @@
+# Validation native finale de ce lot - 12 novembre 2026
+
+Bundle mobile compile et synchronise, compilation/installation Android Studio reussie (9 s 523 ms). Session responsable retrouvee. Deconnexion : disparition des donnees protegees et retour au formulaire de connexion observes. Bouton Retour : sortie vers le lanceur ; relance BBMF Club : formulaire de connexion, sans reprise du tableau de bord. Fiabilite Z pour ces observations sur emulateur API 37. Expiration longue, revocation distante et appareil physique restent non verifies.
+
+# Etat verifie le 12 novembre 2026
+
+Android natif compile et installe dans Android Studio. Connexion responsable et tableau de bord observes apres activation de CapacitorHttp. Arret force (processus termine), relance depuis le lanceur : session conservee sans identifiants. Fiabilite Z pour ces observations.
+
+Recette deconnexion : compte et liens retires, mais statistiques encore visibles pendant la requete logout. Correction locale : destruction de la vue protegee des la perte de session et delai maximal de 8 secondes pour logout. Recompilation et nouvelle recette native restent necessaires. Expiration longue, revocation et iOS non valides.
+
+Les sections suivantes sont un historique chronologique inverse ; leurs anciens blocages ne decrivent pas tous l'etat actuel.
+
 # Adaptation mobile progressive — 12 novembre 2026
+
+## Connexion Android : diagnostic CORS
+
+Application native effectivement installee et ecran de connexion observe dans
+l'emulateur API 37. Essai utilisateur : message generique de serveur injoignable.
+Logcat consulte via Android Studio : origine https://localhost/login, refus CORS
+du preflight car Access-Control-Allow-Origin absent. Diagnostic confirme, pas une
+preuve d'identifiants incorrects ou d'indisponibilite generale de Render.
+
+Configuration ajoutee : plugins.CapacitorHttp.enabled=true. Le plugin officiel
+integre a @capacitor/core prend en charge fetch/XMLHttpRequest via les bibliotheques
+natives. Aucun changement de CORS, de cookie serveur ou de validation TLS effectue.
+Reference : https://capacitorjs.com/docs/apis/http
+
+Compilation du bundle mobile reussie apres modification. Necessite sync Android,
+recompilation/reinstallation native et nouvel essai de connexion. La correction
+n'est pas validee tant que page protegee, reprise de session et deconnexion ne sont
+pas controlees. Ne pas confondre compilation reussie et authentification validee.
+
+## Tentative de compilation native Android
+
+Commande executee : frontend/android/gradlew.bat assembleDebug --no-daemon.
+Echec avant compilation : JAVA_HOME absent et commande java introuvable dans PATH.
+Android Studio et SDK non trouves aux emplacements Windows standards verifies ;
+aucun adb dans PATH ni android/local.properties. Aucun APK produit ou installe.
+Le projet cible compileSdk/targetSdk 36, minSdk 24, applicationId be.bbmf.club.
+
+Reprise : installer Android Studio avec son JDK, SDK Platform 36 et Platform-Tools,
+ouvrir frontend/android puis laisser la synchronisation Gradle se terminer. Utiliser
+le JDK integre d'Android Studio pour Gradle. Connecter un appareil Android autorise
+par l'utilisateur puis lancer Run. Le debogage USB et son autorisation sur l'appareil
+doivent etre effectues par l'utilisateur. Un succes de sync Capacitor ne remplace pas
+la compilation Gradle ni l'execution sur appareil.
+
+L'API embarquee cible bien https://bbmf-club.onrender.com/api/v1. L'origine WebView,
+le filtrage CORS/ecritures et le cookie SameSite=Lax restent a qualifier sur appareil.
+Aucun parametre de securite ou variable Render modifie pendant ce controle.
+Recette attendue : connexion avec compte test, chargement d'une page protegee,
+fermeture/reouverture, renouvellement puis deconnexion et refus de retour protege.
+Compilation iOS a executer sur le Mac avec Xcode ; non verifiee depuis Windows.
+
+## Preparation native suivante
+
+Android et iOS confirmes par l'utilisateur ; Mac disponible. Le depot est propre
+au debut de cette nouvelle intervention : le lot Ionic precedent est committe.
+Les paquets @capacitor/android et @capacitor/ios ne sont pas encore presents.
+L'acces npm de l'environnement assistant reste refuse (ENOTFOUND).
+
+Dans le PowerShell utilisateur, depuis frontend :
+
+```powershell
+npm install --save-exact @capacitor/android@8.6.0 @capacitor/ios@8.6.0
+npm run mobile:android
+```
+
+Le script scripts/prepare-native.mjs verifie Node, les versions Capacitor et le
+bundle local, compile le profil mobile, cree la plateforme si absente, puis
+synchronise. Il ne lance ni compilation Gradle/Xcode ni distribution. Le mode
+--check controle les prerequis JavaScript sans creer ou synchroniser de projet.
+La preparation iOS est refusee hors macOS. Sur Mac, apres recuperation des sources,
+installation de Node 24.22.3 et npm ci dans frontend, lancer npm run mobile:ios.
+Android Studio/SDK et Xcode doivent encore etre verifies sur les postes concernes.
+
+Aucun projet natif genere dans cette intervention faute des paquets necessaires.
+Les sessions WebView, le retour Android et les notifications restent non valides.
 
 ## État courant : premier socle Ionic intégré
 

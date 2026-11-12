@@ -1,6 +1,6 @@
 import { Injectable, signal, computed } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { Observable, throwError, tap, catchError, map } from 'rxjs';
+import { Observable, throwError, tap, catchError, map, timeout } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { AuthUser, LoginRequest, LoginResponse } from '../../features/models/auth/auth.model';
 import { Router } from '@angular/router';
@@ -155,7 +155,7 @@ export class AuthService {
 
   logout(): void {
     this.logoutLocal();
-    this.http.post(`${this.apiUrl}/logout`, {}, { withCredentials: true }).subscribe({
+    this.http.post(`${this.apiUrl}/logout`, {}, { withCredentials: true }).pipe(timeout(8000)).subscribe({
       complete: () => this.router.navigate(['/login']),
       error: () => this.router.navigate(['/login']),
     });

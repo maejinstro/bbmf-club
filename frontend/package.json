@@ -9,6 +9,8 @@
     "start": "ng serve",
     "build": "ng build",
     "build:mobile": "ng build --configuration production,mobile",
+    "mobile:android": "node scripts/prepare-native.mjs android",
+    "mobile:ios": "node scripts/prepare-native.mjs ios",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },
@@ -21,7 +23,9 @@
     "@angular/forms": "^22.1.0",
     "@angular/platform-browser": "^22.1.0",
     "@angular/router": "^22.1.0",
+    "@capacitor/android": "8.6.0",
     "@capacitor/core": "8.6.0",
+    "@capacitor/ios": "8.6.0",
     "@ionic/angular": "9.0.11",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
