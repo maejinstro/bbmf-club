@@ -1,5 +1,12 @@
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { readFileSync } from 'node:fs';
+
+const requiredNode = readFileSync(new URL('./.node-version', import.meta.url), 'utf8').trim();
+console.log(`Node.js effective: ${process.version}; required: v${requiredNode}`);
+if (process.versions.node !== requiredNode) {
+  throw new Error(`Set NODE_VERSION=${requiredNode} before building on Render.`);
+}
 
 const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
 for (const directory of ['frontend', 'backend']) {

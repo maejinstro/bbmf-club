@@ -1,0 +1,182 @@
+# Adaptation mobile progressive — 12 novembre 2026
+
+## 0. Mise à jour Node.js demandée le même jour
+
+### Résultat actualisé — 12 novembre 2026, après installation utilisateur
+
+- Poste : Node.js v24.22.3 vérifié via PATH et chemin Program Files.
+- Backend : compilation réussie, 66 tests réussis sur 67 ; le test hosting.spec.ts
+  échoue avec connect EACCES 127.0.0.1 (port éphémère), sans modification pour le masquer.
+- Frontend : compilation web réussie, 34 tests réussis sur 34, compilation mobile réussie.
+- Fixtures : volumes, relations, unicités, scores et agrégats vérifiés hors base.
+- Render : ancienne variable NODE_VERSION=24 remplacée par 24.22.3 via le tableau
+  de bord, puis « Save, rebuild, and deploy ». Déploiement dep-dbqumup5efls73ftffag
+  confirmé Deploy succeeded|Live. Journal : Using Node.js version 24.22.3 via
+  environment variable NODE_VERSION. Commit distant inchangé : 6f09910.
+- Site : session existante renouvelée depuis /login, dashboard administrateur et
+  statistiques chargés. Ce contrôle ne constitue pas une nouvelle saisie d'identifiants.
+- Modifications Ionic conservées localement, sans commit/push. Le redéploiement
+  distant porte sur le code GitHub existant, pas les préparatifs Ionic locaux.
+
+Fiabilité Z pour ces résultats observés ; validation locale globale incomplète à
+cause du test HTTP refusé. Le blocage d'installation décrit ci-dessous est historique.
+
+Cible : 24.22.3. Version locale observée : 24.21.0. Version verrouillée dans
+la racine .node-version, les deux package.json et leurs métadonnées de lockfile.
+Aucune dépendance mise à jour ; préparatifs Ionic conservés. render-build.mjs
+affiche la version effective et refuse toute autre version avant installation.
+verifier-local.ps1 contrôle la même version avant compilation/tests et inclut
+désormais la compilation mobile.
+
+Installation bloquée : résolution DNS de nodejs.org impossible depuis le terminal.
+Accès automatisé Render indisponible : Chrome minimisé non contrôlable, ouverture
+in-app échouée et helper alternatif indisponible. NODE_VERSION sur Render non
+modifié, version distante non vérifiée, aucun redéploiement lancé. Aucun résultat
+de tests sous 24.22.3 revendiqué. Les 34 tests ci-dessous concernent 24.21.0.
+
+Reprise : installer Node 24.22.3 depuis la distribution officielle, rouvrir le
+terminal, vérifier node --version puis lancer .\verifier-local.ps1 à la racine.
+Définir NODE_VERSION=24.22.3 dans le service Render bbmf-club, redéployer, vérifier
+le journal de sélection Node et le démarrage effectif puis tester la connexion.
+Les modifications locales ne sont pas encore commitées ni envoyées sur GitHub.
+
+## 1. Périmètre et preuves
+
+Analyse des sources locales, sans intervention sur Render, PostgreSQL ou GitHub.
+Le dossier était sans modification suivie au début de cette intervention.
+Les validations métier antérieures sont rapportées par l'utilisateur ; elles ne
+sont pas rejouées ici. La comparaison exhaustive de restauration reste indépendante.
+
+### 1.a. Faits vérifiés — Z
+
+- Angular 22.1, composants autonomes, Angular Router, HttpClient et Tailwind 4.
+- Routes publiques : calendrier, connexion, réinitialisation. Routes protégées :
+  dashboard, matchs, club, profil, joueurs, administration, changement de mot de passe.
+- Gardes de session et de rôle conservés. Menu mobile et champs tactiles déjà présents.
+- Deux niveaux de layout : App (header/footer/main) et LayoutComponent protégé
+  (navigation et outlet enfant). Les remplacer simultanément risquerait une régression.
+- Services existants basés sur environment.apiUrl ; suffixes de ressources ajoutés
+  par les services. Le profil natif doit donc inclure /api/v1 exactement une fois.
+- Aucun paquet Ionic/Capacitor déclaré ou présent dans leurs répertoires node_modules.
+- Session : access token en sessionStorage ; renouvellement par cookie HttpOnly,
+  Secure en production, SameSite=Lax. Écritures filtrées par origine, CORS avec
+  credentials, validation des origines HTTPS en production.
+- Aucun résultat pour notification/firebase/web-push/PushSubscription dans backend/src.
+- Registre npm inaccessible pendant l'intervention : ENOTFOUND registry.npmjs.org.
+  Aucun paquet ajouté, aucune version devinée, aucun lockfile modifié.
+
+### 1.b. Interprétation technique — S
+
+La réutilisation des composants et du backend est adaptée à une migration progressive.
+La session native est un point bloquant à qualifier : une WebView locale et Render
+ont des origines différentes. Ajouter CORS seul ne résout pas le cookie SameSite ni
+les restrictions iOS. Ne pas affaiblir les protections web pour faire passer le test.
+Le succès Safari fourni par l'utilisateur ne prouve pas le succès en WebView native.
+
+## 2. Travaux préparatoires réalisés
+
+- Profil Angular mobile combiné à production via npm run build:mobile.
+- Sortie séparée dist/mobile/browser, sans écraser la sortie web habituelle.
+- environment.mobile.ts cible l'API HTTPS Render, indépendamment de config.js web.
+- capacitor.config.json : webDir correspondant, nom BBMF Club, identifiant proposé
+  be.bbmf.club. Identifiant à confirmer avant enregistrement Apple/Firebase/store.
+- Viewport avec viewport-fit=cover, marges safe-area, hauteur dynamique avec repli vh.
+
+Ce lot prépare Capacitor ; il n'intègre pas encore Ionic et ne produit ni APK ni IPA.
+La conservation visuelle exacte des marges doit être contrôlée sur appareils réels.
+
+## 3. Ordre de migration retenu
+
+### 3.a. Installer et valider Ionic
+
+Lorsque npm est accessible, lire version et peerDependencies de @ionic/angular.
+Vérifier la compatibilité Angular 22 et installer une version précise avec lockfile,
+sans --force ni --legacy-peer-deps. Vérifier également les versions compatibles de
+@capacitor/core, @capacitor/cli, @capacitor/android et @capacitor/ios.
+
+Ajouter provideIonicAngular et IonApp depuis @ionic/angular/standalone.
+Importer uniquement le CSS Ionic nécessaire et vérifier l'effet de core.css sur le
+scroll et la hauteur ; ne pas ajouter automatiquement les resets/typographies qui
+écraseraient les styles du club. Conserver les router-outlet Angular lors du premier
+lot : IonRouterOutlet introduit une rétention des pages et des cycles de vie à auditer.
+Ne pas ajouter IonicRouteStrategy tant que cette navigation n'est pas adoptée.
+
+### 3.b. Navigation et appareils
+
+Introduire ensuite les composants Ionic ciblés après comparaison visuelle : menu,
+dialogues, chargement. Garder couleurs, police, cartes, fonctionnalités et rôles.
+Traiter le bouton Retour Android, fermeture du menu, clavier, orientation et reprise
+de l'application. Vérifier la destruction des vues et la fraîcheur des données.
+
+### 3.c. Authentification native
+
+Créer un prototype sur Android puis iOS avec l'API de test. Examiner une solution
+HTTP native et son cookie jar, ou un flux de renouvellement natif distinct avec
+stockage sécurisé système. Le choix dépend des essais ; rien de cela n'est activé.
+Tester connexion, fermeture/reprise, refresh, expiration, révocation, déconnexion et
+changement de compte. Valider CORS et rejet des écritures étrangères sans élargissement
+générique. Tester l'ouverture des liens d'activation/réinitialisation en navigateur ;
+ajouter les liens universels/app links seulement après configuration du domaine.
+
+### 3.d. Empaquetage
+
+Après installation des dépendances et résolution de la session : compiler le profil
+mobile, ajouter les plateformes avec la CLI locale Capacitor, puis synchroniser.
+La configuration utilise les ressources embarquées, sans server.url distant.
+Les projets natifs doivent être suivis avec leurs sources et leurs réglages publics ;
+les clés privées et configurations sensibles restent hors dépôt.
+
+## 4. Besoins à confirmer
+
+| Sujet | Android | iOS |
+|---|---|---|
+| Compilation | Android Studio + SDK ; Windows utilisable | macOS + Xcode et outils CLI |
+| Validation | téléphone physique et émulateur | iPhone physique et simulateur |
+| Distribution | APK privé ou Google Play à choisir | TestFlight/App Store ou autre canal Apple éligible à choisir |
+| Push natif | Firebase Cloud Messaging | APNs et capacité Push Notifications |
+
+Hypothèses de travail : les deux plateformes sont souhaitées, l'accès réseau reste
+nécessaire, pas de saisie métier hors ligne dans ce lot. À confirmer : priorité Android
+ou iOS, accès à un Mac compatible, canal d'installation et versions minimales visées.
+Le Mac Intel 2019 mentionné précédemment ne prouve pas la disponibilité d'un Xcode
+compatible : contrôler son macOS avant de planifier la compilation.
+
+## 5. Notifications téléphone
+
+Le courriel Zoho et les push sont deux canaux distincts. Proposer : création/modification
+ou annulation de match, convocation et rappel avant match. Destinataires, horaires,
+délai du rappel et préférences restent à définir avec le club.
+
+Le plugin natif seul ne suffit pas : prévoir en backend l'association de chaque jeton
+d'appareil à l'utilisateur authentifié, rotation et révocation, préférences, file d'envoi
+avec reprises et déduplication, suppression des jetons invalides, désassociation à la
+déconnexion. Clés de service exclusivement côté serveur. Message générique sur écran
+verrouillé ; ouverture du match après contrôle de session et de rôle. Valider réception
+au premier plan, en arrière-plan et application fermée, refus/retrait de permission et
+changement de compte. Aucune livraison push n'est revendiquée dans ce lot.
+
+Alternative à comparer si installation native non souhaitée : PWA avec Web Push.
+Sur iOS, Apple documente le Web Push pour les applications ajoutées à l'écran d'accueil
+à partir d'iOS 16.4. Cela exige un service worker et un backend d'abonnements distincts.
+
+## 6. Sources officielles consultées
+
+- https://ionicframework.com/docs/angular/add-to-existing
+- https://capacitorjs.com/docs/getting-started/environment-setup
+- https://capacitorjs.com/docs/apis/push-notifications
+- https://developer.apple.com/documentation/usernotifications/sending-web-push-notifications-in-web-apps-and-browsers
+
+## 7. Recette de sortie attendue
+
+Résultats observés le 12 novembre 2026 : compilation web réussie, compilation
+production,mobile réussie, 34 tests Angular réussis dans 9 fichiers. Contrôle du
+bundle : index présent au webDir Capacitor, adresse Render avec /api/v1 présente
+dans le JavaScript mobile et absente du JavaScript applicatif web ; pas de server.url.
+Contrôle git diff --check réussi. Aucun test navigateur ou appareil rejoué dans ce lot.
+
+Compiler web et mobile et exécuter les tests Angular. Contrôler l'adresse API du bundle
+mobile et l'absence de cette adresse fixe dans le bundle web. Puis comparer les vues
+320/390 px et ordinateur, les cinq rôles, les opérations métier et les parcours de
+session sur les deux appareils. Les tests unitaires ne remplacent pas cette recette.
+Fiabilité Z pour les faits inspectés et les commandes réussies ; S pour la stratégie
+proposée ; compatibilité native et notifications non validées.

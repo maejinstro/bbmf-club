@@ -1,6 +1,9 @@
 {
   "name": "club-web-app",
   "version": "0.0.1",
+  "engines": {
+    "node": "24.22.3"
+  },
   "description": "",
   "author": "",
   "private": true,
