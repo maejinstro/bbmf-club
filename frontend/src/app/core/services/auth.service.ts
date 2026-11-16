@@ -1,9 +1,11 @@
 import { Injectable, signal, computed } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { Observable, throwError, tap, catchError, map, timeout } from 'rxjs';
+import { Observable, throwError, tap, catchError, map, timeout, TimeoutError, from, of, switchMap } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { AuthUser, LoginRequest, LoginResponse } from '../../features/models/auth/auth.model';
 import { Router } from '@angular/router';
+import { Capacitor } from '@capacitor/core';
+import { NativeSessionCookieStore } from './native-session-cookies';
 
 @Injectable({
   providedIn: 'root'
@@ -23,8 +25,21 @@ export class AuthService {
 
   public readonly userRole = computed(() => this.currentUserSignal()?.role ?? null);
 
-  constructor(private http: HttpClient, private router: Router) {
-    this.checkInitialSession();
+  constructor(private http: HttpClient, private router: Router, private nativeCookies: NativeSessionCookieStore) {
+    if (Capacitor.getPlatform() === 'ios') {
+      from(this.nativeCookies.restore()).pipe(timeout(5000)).subscribe({
+        next: () => this.checkInitialSession(),
+        error: () => { this.logoutLocal(); this.isInitializedSignal.set(true); },
+      });
+    } else {
+      this.checkInitialSession();
+    }
+  }
+
+  private persistNativeCookies<T>(response: T): Observable<T> {
+    return Capacitor.getPlatform() === 'ios'
+      ? from(this.nativeCookies.persist()).pipe(timeout(5000), map(() => response))
+      : of(response);
   }
 
   private checkInitialSession(): void {
@@ -37,7 +52,9 @@ export class AuthService {
         .subscribe({ error: () => {} });
       return;
     }
-    this.http.post<LoginResponse>(`${this.apiUrl}/refresh`, {}, { withCredentials: true }).subscribe({
+    this.http.post<LoginResponse>(`${this.apiUrl}/refresh`, {}, { withCredentials: true }).pipe(
+      timeout(10000), switchMap(response => this.persistNativeCookies(response)),
+    ).subscribe({
       next: (response) => {
         if (!response?.accessToken || !response.user?.username) {
           this.logoutLocal();
@@ -86,6 +103,7 @@ export class AuthService {
 
   login(credentials: LoginRequest): Observable<AuthUser> {
     return this.http.post<LoginResponse>(`${this.apiUrl}/login`, credentials, { withCredentials: true }).pipe(
+      timeout(10000),
       tap((response) => {
         if (!response || typeof response.accessToken !== 'string' || !response.user) {
           throw new Error('Format de réponse inattendu du serveur.');
@@ -94,6 +112,7 @@ export class AuthService {
           throw new Error('Données utilisateur incomplètes dans la réponse du serveur.');
         }
       }),
+      switchMap(response => this.persistNativeCookies(response)),
       tap((response) => {
         localStorage.removeItem(this.LOGOUT_KEY);
         sessionStorage.setItem(this.TOKEN_KEY, response.accessToken);
@@ -123,6 +142,8 @@ export class AuthService {
             default:
               userMessage = `Erreur du serveur (Code : ${error.status}).`;
           }
+        } else if (error instanceof TimeoutError) {
+          userMessage = 'Le serveur ne répond pas. Vérifiez votre réseau et réessayez.';
         } else if (error instanceof Error) {
           userMessage = error.message;
         }
@@ -138,6 +159,7 @@ export class AuthService {
 
   changeInitialPassword(newPassword: string, confirmation: string): Observable<AuthUser> {
     return this.http.post<LoginResponse>(`${this.apiUrl}/change-initial-password`, { newPassword, confirmation }, { withCredentials: true }).pipe(
+      timeout(10000), switchMap(response => this.persistNativeCookies(response)),
       tap((response) => {
         if (!response?.accessToken || !response.user) throw new Error('Réponse de changement de mot de passe invalide.');
         sessionStorage.setItem(this.TOKEN_KEY, response.accessToken);

@@ -3,6 +3,9 @@
   "appName": "BBMF Club",
   "webDir": "dist/mobile/browser",
   "plugins": {
+    "Keyboard": {
+      "resize": "native"
+    },
     "PushNotifications": {
       "presentationOptions": ["badge", "sound", "banner", "list"]
     },
