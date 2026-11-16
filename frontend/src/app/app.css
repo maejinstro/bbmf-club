@@ -23,9 +23,19 @@ ion-app.club-shell {
   flex-direction: column;
 }
 
+:host::before {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  background-color: var(--color-surface);
+  pointer-events: none;
+  z-index: 20;
+}
+
 header {
   position: sticky;
-  top: 0;
+  top: env(safe-area-inset-top, 0px);
   z-index: 10;
   background-color: var(--color-surface);
   border-bottom: 1px solid var(--color-border);

@@ -21,6 +21,8 @@
     "test": "vitest run --globals",
     "test:watch": "vitest --globals",
     "test:sessions:local": "node scripts/verify-session-lifecycle.mjs",
+    "test:ios:local": "node scripts/verify-ios-local.mjs",
+    "test:ios:native": "node scripts/run-ios-local-tests.mjs",
     "backup:local": "node scripts/backup-local.mjs",
     "test:push:local": "npm run build && node scripts/verify-push-local.mjs",
     "test:cov": "vitest run --globals --coverage",

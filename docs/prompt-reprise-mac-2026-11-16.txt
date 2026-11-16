@@ -1,0 +1,36 @@
+Reprends ClubWebApp sur mon Mac pour préparer et qualifier la version iOS native.
+Lis docs/reprise-mac-xcode-2026-11-16.md, docs/reprise-2026-11-16.md et
+docs/notifications-matchs.md. Dépôt privé : maejinstro/bbmf-club.
+Référence connue : 4cfc3bb133f0b07a501bbae8fff86a610e6d8369.
+Les fichiers de reprise/script peuvent avoir été transférés séparément et ne pas
+encore exister sur GitHub. Vérifie les sources et le statut Git avant toute action.
+
+Le Mac décrit précédemment est un MacBook Pro 13 pouces 2019 Intel i5, deux ports
+Thunderbolt 3 et 8 Go. Confirme le modèle, macOS, Xcode, l'architecture, le runtime
+iOS et le chemin du dépôt sur CE Mac. Ne suppose ni installation ni compatibilité.
+Capacitor 8.6.0 exige Xcode >=26.0 ; pour ce Mac, vérifier Sequoia >=15.6 et une
+version Xcode compatible (26.0 à 26.3 selon la matrice Apple consultée).
+Ne lance pas de mise à niveau système ou d'installation payante sans instruction.
+
+Node imposé : 24.22.3. Depuis frontend, npm ci, puis
+node scripts/check-mac-ios.mjs. Ce script ne modifie pas le poste ; un succès ne
+prouve pas la signature ni le push. Corrige les prérequis ordinaires autorisés,
+génère iOS avec npm run mobile:ios, puis ouvre avec npx --no-install cap open ios.
+SPM est le défaut ; n'impose pas CocoaPods. Ne change pas les versions au hasard.
+
+Premier objectif : compilation et lancement sur un simulateur compatible, sans
+signature de distribution. Ensuite : connexion, relance, logout, réseau, profil,
+parcours des rôles, safe areas, clavier/rotation et push APNs réel si prérequis réunis.
+La configuration mobile cible actuellement Render : définis une recette sûre
+avant toute connexion ou écriture distante. Pas de modification Render/base distante.
+
+Bundle ID be.bbmf.club. iOS utilise APNs directement, pas un jeton FCM. Préserve
+les callbacks Capacitor et vérifie signature/capacité Push/Team. Ne demande pas de
+coller les clés dans la conversation ; aucune clé dans Git ni dans le frontend.
+Un push injecté par simctl ne prouve pas une livraison serveur/APNs.
+
+Conserve les changements, utilise une branche dédiée et n'effectue aucun merge
+main, déploiement, TestFlight ou App Store. Les courriels réels, base durable,
+sauvegardes hors poste et restauration récente restent reportés. Docker reste écarté.
+Travaille sur ce qui est réalisable et indique les blocages. Aucun résultat natif
+iOS n'est validé à l'avance. Donne des résultats observés, pas des suppositions.

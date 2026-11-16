@@ -6,6 +6,7 @@ import { AuthService } from '../../core/services/auth.service';
 import { environment } from '../../../environments/environment';
 import type { PlayerProfile, UpdatePlayerDto } from '../models/user/user.model';
 import { PushSettingsComponent } from './push-settings.component';
+import { timeout } from 'rxjs';
 
 @Component({
   selector: 'app-profile',
@@ -39,7 +40,7 @@ export class ProfileComponent implements OnInit {
       this.error.set('Session utilisateur introuvable. Reconnectez-vous.');
       return;
     }
-    this.http.get<PlayerProfile>(`${environment.apiUrl}/users/${userId}`).subscribe({
+    this.http.get<PlayerProfile>(`${environment.apiUrl}/users/${userId}`).pipe(timeout(10000)).subscribe({
       next: user => {
         this.profile = {
           firstName: user.firstName ?? '',
@@ -71,7 +72,7 @@ export class ProfileComponent implements OnInit {
     this.saving.set(true);
     this.error.set('');
     this.success.set('');
-    this.http.patch(`${environment.apiUrl}/users/${userId}`, payload).subscribe({
+    this.http.patch(`${environment.apiUrl}/users/${userId}`, payload).pipe(timeout(10000)).subscribe({
       next: () => {
         this.saving.set(false);
         this.success.set('Votre fiche a été enregistrée. Vous pourrez la modifier plus tard.');
