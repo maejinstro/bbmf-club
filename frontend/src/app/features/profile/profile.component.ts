@@ -5,11 +5,12 @@ import { HttpClient } from '@angular/common/http';
 import { AuthService } from '../../core/services/auth.service';
 import { environment } from '../../../environments/environment';
 import type { PlayerProfile, UpdatePlayerDto } from '../models/user/user.model';
+import { PushSettingsComponent } from './push-settings.component';
 
 @Component({
   selector: 'app-profile',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, PushSettingsComponent],
   templateUrl: './profile.component.html',
   styleUrl: './profile.component.css',
 })
@@ -17,12 +18,21 @@ export class ProfileComponent implements OnInit {
   private readonly http = inject(HttpClient);
   private readonly auth = inject(AuthService);
   readonly loading = signal(true);
+  readonly loaded = signal(false);
   readonly saving = signal(false);
   readonly error = signal('');
   readonly success = signal('');
   profile = { firstName: '', lastName: '', birthdate: '', phone: '', position: '' };
 
   ngOnInit(): void {
+    this.load();
+  }
+
+  load(): void {
+    if (this.saving()) return;
+    this.loading.set(true);
+    this.loaded.set(false);
+    this.error.set('');
     const userId = this.auth.currentUser()?.idUser;
     if (!userId) {
       this.loading.set(false);
@@ -39,6 +49,7 @@ export class ProfileComponent implements OnInit {
           position: user.position ?? '',
         };
         this.loading.set(false);
+        this.loaded.set(true);
       },
       error: () => {
         this.error.set('Impossible de charger votre fiche pour le moment.');
@@ -49,7 +60,7 @@ export class ProfileComponent implements OnInit {
 
   save(): void {
     const userId = this.auth.currentUser()?.idUser;
-    if (!userId || this.saving()) return;
+    if (!userId || !this.loaded() || this.loading() || this.saving()) return;
     const payload: UpdatePlayerDto = {
       firstName: this.profile.firstName.trim() || null,
       lastName: this.profile.lastName.trim() || null,

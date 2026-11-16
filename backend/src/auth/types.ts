@@ -11,6 +11,7 @@ declare module 'express' {
 
 export interface AuthenticatedUser{
   idUser: number;
+  sessionId?: number;
   role: string;
   mustChangePassword: boolean;
 }

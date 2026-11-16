@@ -6,7 +6,10 @@
   @if (loading()) { <p role="status">Chargement de votre fiche…</p> }
   @if (error()) { <p class="notice error" role="alert">{{ error() }}</p> }
   @if (success()) { <p class="notice success" role="status">{{ success() }}</p> }
-  @if (!loading()) {
+  @if (!loading() && !loaded()) {
+    <button type="button" (click)="load()">Réessayer le chargement</button>
+  }
+  @if (loaded()) {
     <form (ngSubmit)="save()">
       <label>Prénom<input name="firstName" [(ngModel)]="profile.firstName" maxlength="50" autocomplete="given-name"></label>
       <label>Nom<input name="lastName" [(ngModel)]="profile.lastName" maxlength="50" autocomplete="family-name"></label>
@@ -24,4 +27,5 @@
       <div class="actions"><button type="submit" [disabled]="saving()">{{ saving() ? 'Enregistrement…' : 'Enregistrer ma fiche' }}</button></div>
     </form>
   }
+  <app-push-settings />
 </main>

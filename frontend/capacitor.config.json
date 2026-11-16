@@ -3,6 +3,9 @@
   "appName": "BBMF Club",
   "webDir": "dist/mobile/browser",
   "plugins": {
+    "PushNotifications": {
+      "presentationOptions": ["badge", "sound", "banner", "list"]
+    },
     "CapacitorHttp": {
       "enabled": true
     }

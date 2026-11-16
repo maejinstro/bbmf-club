@@ -38,4 +38,11 @@
 
 <main class="content-container">
   @if (authService.isAuthenticated()) {<router-outlet></router-outlet>}
+  @else {
+    <section role="status">
+      <h1>Vous êtes déconnecté</h1>
+      <p>Vos informations privées ont été retirées de cet écran. Si le réseau est coupé, reconnectez-le avant de continuer.</p>
+      <a routerLink="/login">Revenir à la connexion</a>
+    </section>
+  }
 </main>

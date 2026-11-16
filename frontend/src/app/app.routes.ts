@@ -3,12 +3,6 @@ import { loggedGuard } from './core/guards/logged-guard';
 import { adminGuard } from './core/guards/admin-guard';
 import { quitGuard } from './core/guards/quit-guard';
 import { joueursGuard } from './core/guards/joueurs-guard';
-import { LayoutComponent } from './layout/layout.component/layout.component';
-import { DashboardComponent } from './features/dashboard/dashboard.component';
-import { NotFound } from './features/errors/not-found/not-found';
-import { unauthorized } from './features/errors/unauthorized/unauthorized';
-import { AdminComponent } from './features/admin/admin.component';
-import { ProfileComponent } from './features/profile/profile.component';
 
 export const routes: Routes = [
   {
@@ -30,15 +24,15 @@ export const routes: Routes = [
   // Routes imbriquées dans le Layout principal
   {
     path: '',
-    component: LayoutComponent,
+    loadComponent: () => import('./layout/layout.component/layout.component').then(m => m.LayoutComponent),
     canActivate: [loggedGuard],
     children: [
       { path: 'club', loadComponent: () => import('./features/club/club.component').then(m => m.ClubComponent) },
       {
         path: 'dashboard',
-        loadComponent: () => import('./features/dashboard/dashboard.component').then(m => DashboardComponent)
+        loadComponent: () => import('./features/dashboard/dashboard.component').then(m => m.DashboardComponent)
       },
-      { path: 'myProfile', component: ProfileComponent },
+      { path: 'myProfile', loadComponent: () => import('./features/profile/profile.component').then(m => m.ProfileComponent) },
       {
         path: 'joueurs',
         loadComponent: () => import('./features/joueurs/joueurs.component').then(m => m.JoueursComponent),
@@ -50,7 +44,7 @@ export const routes: Routes = [
       },
       {
         path: 'admin',
-        component: AdminComponent,
+        loadComponent: () => import('./features/admin/admin.component').then(m => m.AdminComponent),
         canActivate: [adminGuard]
       },
       {
@@ -63,12 +57,12 @@ export const routes: Routes = [
 
   {
     path: 'unauthorized',
-    component: unauthorized
+    loadComponent: () => import('./features/errors/unauthorized/unauthorized').then(m => m.unauthorized)
   },
 
   // Route inconnue (404) : Traitement explicite avec le composant NotFound
   {
     path: '**',
-    component: NotFound
+    loadComponent: () => import('./features/errors/not-found/not-found').then(m => m.NotFound)
   }
 ];

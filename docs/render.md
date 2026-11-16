@@ -26,7 +26,7 @@ Le script build installe les dependances verrouillees (y compris les outils de c
 
 ```dotenv
 NODE_ENV=production
-NODE_VERSION=24
+NODE_VERSION=24.22.3
 HOST=0.0.0.0
 SERVE_FRONTEND=true
 TRUST_PROXY_HOPS=1

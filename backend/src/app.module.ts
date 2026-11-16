@@ -28,6 +28,7 @@ import { MatchsModule } from './matchs/matchs.module.js';
 import { DashboardModule } from './dashboard/dashboard.module.js';
 import { SaisonsModule } from './saisons/saisons.module.js';
 import { MatchSheetsModule } from './match-sheets/match-sheets.module.js';
+import { NotificationsModule } from './notifications/notifications.module.js';
 
 @Module({
   imports: [
@@ -65,6 +66,7 @@ import { MatchSheetsModule } from './match-sheets/match-sheets.module.js';
     SaisonsModule,
     MatchSheetsModule,
     ClubModule,
+    NotificationsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

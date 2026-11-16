@@ -62,6 +62,7 @@ export class JwtAuthGuard implements CanActivate {
     // Reconstituer l'identité depuis PostgreSQL
     request.user = {
       idUser: user.idUser,
+      sessionId: payload.sid,
       role: user.role,
       mustChangePassword: user.mustChangePassword,
     };

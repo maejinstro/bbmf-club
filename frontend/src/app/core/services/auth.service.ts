@@ -12,6 +12,7 @@ export class AuthService {
   private readonly apiUrl = `${environment.apiUrl}/auth`;
   private readonly TOKEN_KEY = 'auth_access_token';
   private readonly USER_KEY = 'auth_user';
+  private readonly LOGOUT_KEY = 'auth_logout_pending';
 
   private readonly currentUserSignal = signal<AuthUser | null>(null);
   private readonly isInitializedSignal = signal<boolean>(false);
@@ -27,6 +28,15 @@ export class AuthService {
   }
 
   private checkInitialSession(): void {
+    // A logout requested offline must survive reload, even while its HttpOnly
+    // refresh cookie cannot yet be revoked by the server. Store no credentials.
+    if (localStorage.getItem(this.LOGOUT_KEY) === 'true') {
+      this.logoutLocal();
+      this.isInitializedSignal.set(true);
+      this.http.post(`${this.apiUrl}/logout`, {}, { withCredentials: true }).pipe(timeout(8000))
+        .subscribe({ error: () => {} });
+      return;
+    }
     this.http.post<LoginResponse>(`${this.apiUrl}/refresh`, {}, { withCredentials: true }).subscribe({
       next: (response) => {
         if (!response?.accessToken || !response.user?.username) {
@@ -85,6 +95,7 @@ export class AuthService {
         }
       }),
       tap((response) => {
+        localStorage.removeItem(this.LOGOUT_KEY);
         sessionStorage.setItem(this.TOKEN_KEY, response.accessToken);
         sessionStorage.setItem(this.USER_KEY, JSON.stringify(response.user));
 
@@ -154,6 +165,7 @@ export class AuthService {
   }
 
   logout(): void {
+    localStorage.setItem(this.LOGOUT_KEY, 'true');
     this.logoutLocal();
     this.http.post(`${this.apiUrl}/logout`, {}, { withCredentials: true }).pipe(timeout(8000)).subscribe({
       complete: () => this.router.navigate(['/login']),

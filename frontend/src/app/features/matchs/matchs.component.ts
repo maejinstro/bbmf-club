@@ -37,6 +37,7 @@ export class MatchsComponent implements OnInit, OnDestroy {
   private destroy$ = new Subject<void>();
   private matchesRequestSub?: Subscription;
   private detailRequestSub?: Subscription;
+  private pendingPushMatchId: number | null = null;
 
   matches = signal<MatchModel[]>([]);
   saisons = signal<Saison[]>([]);
@@ -94,6 +95,9 @@ export class MatchsComponent implements OnInit, OnDestroy {
         const current = data.find(s => s.isCurrent) || data[0];
         if (current) {
           this.route.queryParamMap.pipe(takeUntil(this.destroy$)).subscribe(params => {
+            const matchId = Number(params.get('matchId'));
+            this.pendingPushMatchId = Number.isSafeInteger(matchId) && matchId > 0 && matchId <= 2147483647 ? matchId : null;
+            if (this.pendingPushMatchId) this.selectedStatus.set('');
             const requested = Number(params.get('seasonId'));
             this.applySeason(data.some(s => s.idSaison === requested) ? requested : current.idSaison);
           });
@@ -127,6 +131,9 @@ export class MatchsComponent implements OnInit, OnDestroy {
       next: (data) => {
         this.matches.set(data);
         this.isLoading.set(false);
+          const target = data.find(match => match.idMatch === this.pendingPushMatchId);
+          this.pendingPushMatchId = null;
+          if (target) this.selectMatch(target);
       },
       error: (err) => {
         // Ignorer les erreurs d'annulation intentionnelle
