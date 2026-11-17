@@ -1,4 +1,5 @@
 import { ConfigService } from '@nestjs/config';
+import { Logger } from '@nestjs/common';
 import { MailerService } from './mailer.service.js';
 
 describe('ZeptoMail delivery', () => {
@@ -6,7 +7,15 @@ describe('ZeptoMail delivery', () => {
   function mailer(extra: Record<string, string> = {}) {
     return new MailerService(new ConfigService({ FRONTEND_URL: 'http://localhost:4200', ...extra }));
   }
-  afterEach(() => vi.unstubAllGlobals());
+  // Expected failure-path diagnostics are asserted, not mistaken for CI incidents.
+  beforeEach(() => {
+    vi.spyOn(Logger.prototype, 'warn').mockImplementation(() => undefined);
+    vi.spyOn(Logger.prototype, 'error').mockImplementation(() => undefined);
+  });
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  });
 
   it('keeps administrative fallback without credentials and never calls the provider', async () => {
     const send = vi.fn(); vi.stubGlobal('fetch', send);
@@ -14,6 +23,8 @@ describe('ZeptoMail delivery', () => {
     expect(await service.sendAccountActivation('player@example.test', 'http://localhost:4200/reset-password', expiry)).toBe(false);
     expect(await service.sendPasswordReset('player@example.test', 'http://localhost:4200/reset-password', expiry)).toBe(false);
     expect(send).not.toHaveBeenCalled();
+    expect(Logger.prototype.warn).toHaveBeenCalledTimes(2);
+    expect(Logger.prototype.warn).toHaveBeenCalledWith(expect.stringContaining('ZeptoMail non configuré'));
   });
 
   it.each(['activation', 'reset'])('sends %s to the EU API with the expected authentication and content', async purpose => {
@@ -43,11 +54,13 @@ describe('ZeptoMail delivery', () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status }));
     const service = mailer({ ZEPTOMAIL_API_KEY: 'test-only', EMAIL_FROM: 'club@example.test' });
     expect(await service.sendPasswordReset('player@example.test', 'http://localhost:4200/reset-password', expiry)).toBe(false);
+    expect(Logger.prototype.error).toHaveBeenCalledWith(expect.stringContaining('Échec de livraison'));
   });
 
   it('preserves fallback on a network failure or timeout', async () => {
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('network timeout')));
     const service = mailer({ ZEPTOMAIL_API_KEY: 'test-only', EMAIL_FROM: 'club@example.test' });
     expect(await service.sendAccountActivation('player@example.test', 'http://localhost:4200/reset-password', expiry)).toBe(false);
+    expect(Logger.prototype.error).toHaveBeenCalledWith(expect.stringContaining('Échec de livraison'));
   });
 });
