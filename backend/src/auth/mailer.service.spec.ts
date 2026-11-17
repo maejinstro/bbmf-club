@@ -42,6 +42,7 @@ describe('ZeptoMail delivery', () => {
     expect(request.headers.Authorization).toBe('Zoho-enczapikey test-only');
     const body = JSON.parse(request.body);
     expect(body.from).toEqual({ address: 'club@example.test' });
+    expect(body).not.toHaveProperty('reply_to');
     expect(body.to).toEqual([{ email_address: { address: 'player@example.test' } }]);
     expect(body.textbody).toContain(url);
     expect(body.htmlbody).toContain(url);
@@ -49,6 +50,32 @@ describe('ZeptoMail delivery', () => {
     expect(body.track_opens).toBe(false);
     expect(request.signal).toBeInstanceOf(AbortSignal);
   });
+
+  it.each(['activation', 'reset'])('adds configured Reply-To for %s without changing From or recipients', async purpose => {
+    const send = vi.fn().mockResolvedValue({ ok: true, status: 200 });
+    vi.stubGlobal('fetch', send);
+    const service = mailer({
+      ZEPTOMAIL_API_KEY: 'test-only',
+      EMAIL_FROM: 'notifications@bbmf.be',
+      EMAIL_REPLY_TO: ' bmf_club@zohomail.eu ',
+    });
+    const url = service.createPasswordResetUrl('test-token', purpose as 'activation' | 'reset');
+    const delivered = purpose === 'activation'
+      ? await service.sendAccountActivation('player@example.test', url, expiry)
+      : await service.sendPasswordReset('player@example.test', url, expiry);
+    expect(delivered).toBe(true);
+    expect(send).toHaveBeenCalledTimes(1);
+    const body = JSON.parse(send.mock.calls[0][1].body);
+    expect(body.from).toEqual({ address: 'notifications@bbmf.be' });
+    expect(body.to).toEqual([{ email_address: { address: 'player@example.test' } }]);
+    expect(body.reply_to).toEqual([{ address: 'bmf_club@zohomail.eu' }]);
+  });
+
+  it.each(['invalid address', 'a@example.test,b@example.test', 'x <x@example.test>'])(
+    'rejects an invalid EMAIL_REPLY_TO configuration: %s', invalid => {
+      expect(() => mailer({ EMAIL_REPLY_TO: invalid })).toThrow('EMAIL_REPLY_TO');
+    },
+  );
 
   it.each([401, 429, 500])('preserves fallback when the provider returns HTTP %i', async status => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status }));
