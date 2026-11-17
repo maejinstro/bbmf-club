@@ -2,7 +2,7 @@ name: P0.2 - isolated validation f7a9438
 on:
   push:
     branches:
-      - audit/p0-2-f7a9438-20261117
+      - fix/p0-2-warnings-20261117
 
 permissions:
   contents: read
@@ -14,7 +14,7 @@ jobs:
     timeout-minutes: 35
     steps:
       - name: Checkout audited revision
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           persist-credentials: false
           fetch-depth: 0
@@ -25,7 +25,7 @@ jobs:
           echo "Audit base: $(git rev-parse f7a94380c2ff9e3924c05473e81bb695677cd7d3)"
           echo "Audit workflow commit: $(git rev-parse HEAD)"
       - name: Configure Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: '24.22.3'
           cache: npm
@@ -89,7 +89,7 @@ jobs:
         run: node backend/scripts/verify-fixtures.mjs
       - name: Install JDK 21 for Android
         if: steps.frontend_install.outcome == 'success'
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '21'
