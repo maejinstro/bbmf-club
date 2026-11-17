@@ -6,6 +6,7 @@ export class MailerService {
   private readonly logger = new Logger(MailerService.name);
   private readonly apiKey: string;
   private readonly from: string;
+  private readonly replyTo?: string;
   private readonly frontendUrl: URL;
   private readonly emailSender: { sendMail: (message: { from: string; to: string; subject: string; text: string; html: string }) => Promise<void> } | null;
 
@@ -13,6 +14,11 @@ export class MailerService {
     const production = config.get<string>('NODE_ENV') === 'production';
     this.apiKey = config.get<string>('ZEPTOMAIL_API_KEY')?.trim().replace(/^Zoho-enczapikey\s+/i, '') ?? '';
     this.from = config.get<string>('EMAIL_FROM')?.trim() ?? '';
+    const replyTo = config.get<string>('EMAIL_REPLY_TO')?.trim();
+    if (replyTo && !/^[^\s@,<>]+@[^\s@,<>]+\.[^\s@,<>]+$/.test(replyTo)) {
+      throw new Error('EMAIL_REPLY_TO doit contenir une adresse e-mail valide.');
+    }
+    this.replyTo = replyTo;
 
     // The application can start without a sender domain while deployment is prepared.
     // Invitation/reset requests are retained for admin fallback until ZeptoMail is configured.
@@ -34,6 +40,7 @@ export class MailerService {
           body: JSON.stringify({
             from: { address: message.from },
             to: [{ email_address: { address: message.to } }],
+            ...(this.replyTo ? { reply_to: [{ address: this.replyTo }] } : {}),
             subject: message.subject,
             textbody: message.text,
             htmlbody: message.html,
