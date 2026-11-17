@@ -1,0 +1,135 @@
+name: P0.2 - isolated validation f7a9438
+on:
+  push:
+    branches:
+      - audit/p0-2-f7a9438-20261117
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    name: Backend + Frontend + Android checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - name: Checkout audited revision
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify audited base revision
+        shell: bash
+        run: |
+          git merge-base --is-ancestor f7a94380c2ff9e3924c05473e81bb695677cd7d3 HEAD
+          echo "Audit base: $(git rev-parse f7a94380c2ff9e3924c05473e81bb695677cd7d3)"
+          echo "Audit workflow commit: $(git rev-parse HEAD)"
+      - name: Configure Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+          cache: npm
+          cache-dependency-path: |
+            backend/package-lock.json
+            frontend/package-lock.json
+      - name: Node.js and npm versions
+        run: node --version && npm --version
+      - name: Install backend (lockfile)
+        id: backend_install
+        continue-on-error: true
+        working-directory: backend
+        run: npm ci --include=dev --no-audit --no-fund
+      - name: Install frontend (lockfile)
+        id: frontend_install
+        continue-on-error: true
+        working-directory: frontend
+        run: npm ci --include=dev --no-audit --no-fund
+      - name: Backend NestJS build
+        id: backend_build
+        if: steps.backend_install.outcome == 'success'
+        continue-on-error: true
+        working-directory: backend
+        run: npm run build
+      - name: Backend Vitest unit tests
+        id: backend_test
+        if: steps.backend_install.outcome == 'success'
+        continue-on-error: true
+        working-directory: backend
+        run: npm test
+      - name: Frontend Angular build
+        id: frontend_build
+        if: steps.frontend_install.outcome == 'success'
+        continue-on-error: true
+        working-directory: frontend
+        run: npm run build
+      - name: Frontend Angular tests
+        id: frontend_test
+        if: steps.frontend_install.outcome == 'success'
+        continue-on-error: true
+        working-directory: frontend
+        run: npm test -- --watch=false
+      - name: Mobile Angular build
+        id: mobile_build
+        if: steps.frontend_install.outcome == 'success'
+        continue-on-error: true
+        working-directory: frontend
+        run: npm run build:mobile
+      - name: Ionic and Capacitor dependency coherence
+        id: capacitor_dependencies
+        if: steps.frontend_install.outcome == 'success'
+        continue-on-error: true
+        working-directory: frontend
+        run: |
+          npm ls @ionic/angular @capacitor/core @capacitor/cli @capacitor/android @capacitor/ios
+          node scripts/prepare-native.mjs android --check
+      - name: Verify fixtures (read-only)
+        id: fixtures
+        if: steps.backend_install.outcome == 'success'
+        continue-on-error: true
+        run: node backend/scripts/verify-fixtures.mjs
+      - name: Install JDK 21 for Android
+        if: steps.frontend_install.outcome == 'success'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Android Capacitor prepare and sync
+        id: android_prepare
+        if: steps.frontend_install.outcome == 'success'
+        continue-on-error: true
+        working-directory: frontend
+        run: npm run mobile:android
+      - name: Android native debug APK build
+        id: android_build
+        if: steps.android_prepare.outcome == 'success'
+        continue-on-error: true
+        working-directory: frontend/android
+        run: |
+          chmod +x ./gradlew
+          ./gradlew :app:assembleDebug --no-daemon
+      - name: Final validation verdict
+        if: always()
+        shell: bash
+        env:
+          BACKEND_INSTALL: ${{ steps.backend_install.outcome }}
+          FRONTEND_INSTALL: ${{ steps.frontend_install.outcome }}
+          BACKEND_BUILD: ${{ steps.backend_build.outcome }}
+          BACKEND_TEST: ${{ steps.backend_test.outcome }}
+          FRONTEND_BUILD: ${{ steps.frontend_build.outcome }}
+          FRONTEND_TEST: ${{ steps.frontend_test.outcome }}
+          MOBILE_BUILD: ${{ steps.mobile_build.outcome }}
+          CAPACITOR: ${{ steps.capacitor_dependencies.outcome }}
+          FIXTURES: ${{ steps.fixtures.outcome }}
+          ANDROID_PREPARE: ${{ steps.android_prepare.outcome }}
+          ANDROID_BUILD: ${{ steps.android_build.outcome }}
+        run: |
+          failed=0
+          for step in BACKEND_INSTALL FRONTEND_INSTALL BACKEND_BUILD BACKEND_TEST FRONTEND_BUILD FRONTEND_TEST MOBILE_BUILD CAPACITOR FIXTURES ANDROID_PREPARE ANDROID_BUILD; do
+            result="${!step}"
+            echo "${step}: ${result}"
+            if [[ "${result}" != "success" ]]; then failed=1; fi
+          done
+          if [[ "${failed}" -ne 0 ]]; then
+            echo "One or more checks failed or could not execute."
+            exit 1
+          fi
+          echo "All selected Ubuntu/Android checks passed. iOS/Xcode is not included."
