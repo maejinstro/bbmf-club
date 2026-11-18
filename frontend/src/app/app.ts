@@ -4,7 +4,6 @@ import { IonApp } from '@ionic/angular/ion-app';
 import { Footer } from './layout/footer/footer';
 import { Header } from './layout/header/header';
 import { Capacitor } from '@capacitor/core';
-import { Keyboard } from '@capacitor/keyboard';
 
 @Component({
   selector: 'app-root',
@@ -17,7 +16,8 @@ export class App {
 
   constructor() {
     if (Capacitor.getPlatform() === 'ios') {
-      void Keyboard.setAccessoryBarVisible({ isVisible: true })
+      void import('@capacitor/keyboard')
+        .then(({ Keyboard }) => Keyboard.setAccessoryBarVisible({ isVisible: true }))
         .catch(error => console.warn('Réglage du clavier iOS indisponible', error));
       this.keepFocusedFieldVisible(inject(DestroyRef));
     }
