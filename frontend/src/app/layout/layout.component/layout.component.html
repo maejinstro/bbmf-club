@@ -16,6 +16,7 @@
       <!-- Lien Joueurs et Matchs conditionnel (admin, coach, staff, coach_player) -->
       @if (authService.hasAnyRole(['admin', 'coach', 'staff', 'coach_player'])) {
         <a routerLink="/joueurs" queryParamsHandling="preserve" routerLinkActive="active">Joueurs</a>
+        <a routerLink="/saisons" routerLinkActive="active">Saisons</a>
         
       }
 

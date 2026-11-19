@@ -99,7 +99,7 @@ export class MatchsComponent implements OnInit, OnDestroy {
             this.pendingPushMatchId = Number.isSafeInteger(matchId) && matchId > 0 && matchId <= 2147483647 ? matchId : null;
             if (this.pendingPushMatchId) this.selectedStatus.set('');
             const requested = Number(params.get('seasonId'));
-            this.applySeason(data.some(s => s.idSaison === requested) ? requested : current.idSaison);
+            this.applySeason(this.canWrite() && data.some(s => s.idSaison === requested) ? requested : current.idSaison);
           });
         }
       },
@@ -146,7 +146,7 @@ export class MatchsComponent implements OnInit, OnDestroy {
   }
 
   onSeasonChange(event: any): void {
-    if (this.isSaving()) return;
+    if (this.isSaving() || !this.canWrite()) return;
     const sId = Number(event.target.value);
     if (!this.saisons().some(s => s.idSaison === sId)) return;
     this.router.navigate([], { relativeTo: this.route, queryParams: { seasonId: sId }, queryParamsHandling: 'merge' });

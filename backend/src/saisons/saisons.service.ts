@@ -65,8 +65,8 @@ export class SaisonsService {
   }
 
   async create(createSaisonDto: CreateSaisonDto, userRole?: string) {
-    if (userRole !== 'admin') {
-      throw new ForbiddenException("Création de saison réservée aux administrateurs.");
+    if (!userRole || !['admin', 'coach', 'staff', 'coach_player'].includes(userRole)) {
+      throw new ForbiddenException("Création de saison réservée à l'encadrement.");
     }
 
     const year = createSaisonDto?.year;
@@ -143,8 +143,8 @@ export class SaisonsService {
   }
 
   async update(id: number, updateSaisonDto: UpdateSaisonDto, userRole?: string) {
-    if (userRole !== 'admin') {
-      throw new ForbiddenException("Modification de saison réservée aux administrateurs.");
+    if (!userRole || !['admin', 'coach', 'staff', 'coach_player'].includes(userRole)) {
+      throw new ForbiddenException("Modification de saison réservée à l'encadrement.");
     }
 
     if (!updateSaisonDto || !Object.values(updateSaisonDto).some(value => value !== undefined)) {

@@ -20,7 +20,7 @@
 
     <div class="filters-bar">
         <label for="matchSeason">Saison :</label>
-        <select id="matchSeason" (change)="onSeasonChange($event)" [ngModel]="selectedSeasonId()" [disabled]="isSaving()">
+        <select id="matchSeason" (change)="onSeasonChange($event)" [ngModel]="selectedSeasonId()" [disabled]="isSaving() || !canWrite()">
             @for (s of saisons(); track s.idSaison) {
             <option [value]="s.idSaison">{{ s.nomSaison }}</option>
             }

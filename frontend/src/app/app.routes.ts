@@ -48,6 +48,11 @@ export const routes: Routes = [
         canActivate: [adminGuard]
       },
       {
+        path: 'saisons',
+        loadComponent: () => import('./features/saisons/saisons.component').then(m => m.SaisonsComponent),
+        canActivate: [joueursGuard]
+      },
+      {
         path: 'change-password',
         loadComponent: () => import('./features/auth/change-password/change-password.component').then(m => m.ChangePasswordComponent),
       },
