@@ -1,0 +1,50 @@
+name: Web CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  merge_group:
+    types: [checks_requested]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Web CI / ${{ matrix.component }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - component: backend
+            test: npm test
+          - component: frontend
+            test: npm test -- --watch=false
+    defaults:
+      run:
+        working-directory: ${{ matrix.component }}
+    env:
+      CI: 'true'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Configure Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version-file: ${{ matrix.component }}/package.json
+          cache: npm
+          cache-dependency-path: ${{ matrix.component }}/package-lock.json
+      - name: Install locked dependencies
+        id: install
+        run: npm ci --include=dev --no-audit --no-fund
+      - name: Build
+        run: npm run build
+      - name: Test
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: ${{ matrix.test }}
