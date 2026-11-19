@@ -111,6 +111,11 @@
                 </div>
 
                 <div class="form-group">
+                    <label for="matchCompetition">Compétition</label>
+                    <select id="matchCompetition" formControlName="competition">
+                        <option value="league">Championnat</option>
+                        <option value="cup">Coupe</option>
+                    </select>
                     <label>Domicile / Extérieur</label>
                     <select formControlName="homeAway" class="form-control">
                         <option value="home">Domicile</option>

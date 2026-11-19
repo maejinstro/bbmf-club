@@ -136,6 +136,7 @@ export class MatchsService {
       scoreClub: createMatchDto.scoreClub ?? null,
       scoreOpp: createMatchDto.scoreOpp ?? null,
       matchStatus: status,
+      competition: createMatchDto.competition ?? 'league',
       homeAway: createMatchDto.homeAway,
       idSaison: season,
       idOpp: opponent,
@@ -316,6 +317,10 @@ export class MatchsService {
       match.dateM = this.parseAndValidateDate(updateMatchDto.dateM);
     }
 
+    if (updateMatchDto.competition != null) {
+      match.competition = updateMatchDto.competition;
+    }
+
     if (updateMatchDto.homeAway !== undefined) {
       if (updateMatchDto.homeAway === null) {
         throw new BadRequestException("La localisation ne peut pas être nulle.");
@@ -437,6 +442,7 @@ export class MatchsService {
       scoreClub: match.scoreClub,
       scoreOpp: match.scoreOpp,
       status: match.matchStatus,
+      competition: match.competition ?? 'league',
       result: this.calculateResult(match),
     };
   }

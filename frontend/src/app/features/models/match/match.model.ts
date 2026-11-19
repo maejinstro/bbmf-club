@@ -7,6 +7,7 @@ export interface MatchModel {
   stadiumId: number;
   stadium: string;
   location: string;
+  competition?: 'league' | 'cup';
   scoreClub: number | null;
   scoreOpp: number | null;
   status: string;
@@ -33,6 +34,7 @@ export interface CreateMatchPayload {
   idOpp: number;
   idStadium: number;
   homeAway: string;
+  competition?: 'league' | 'cup';
   matchStatus: string;
   scoreClub?: number | null;
   scoreOpp?: number | null;

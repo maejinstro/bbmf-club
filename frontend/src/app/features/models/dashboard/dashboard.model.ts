@@ -11,6 +11,7 @@ export interface LastMatch {
 export interface TeamDashboard {
   seasonId: number;
   matchesPlayed: number;
+  cupMatchesPlayed?: number;
   wins: number;
   draws: number;
   losses: number;

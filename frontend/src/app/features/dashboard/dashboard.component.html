@@ -49,7 +49,11 @@
       <div class="kpi-grid">
         <div class="kpi-card">
           <span class="kpi-value">{{ team.matchesPlayed ?? 0 }}</span>
-          <span class="kpi-label">Matchs joués</span>
+          <span class="kpi-label">Matchs de championnat joués</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-value">{{ team.cupMatchesPlayed ?? 0 }}</span>
+          <span class="kpi-label">Matchs de coupe joués</span>
         </div>
         <div class="kpi-card">
           <span class="kpi-value win">{{ team.wins ?? 0 }}</span>

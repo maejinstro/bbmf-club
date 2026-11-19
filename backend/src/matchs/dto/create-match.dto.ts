@@ -1,6 +1,10 @@
 import { IsNotEmpty, IsInt, IsPositive, IsString, IsIn, IsOptional, IsDateString, Min, Max, Matches } from 'class-validator';
 
 export class CreateMatchDto {
+  @IsOptional()
+  @IsIn(['league', 'cup'])
+  competition?: 'league' | 'cup';
+
   @IsNotEmpty({ message: "La date du match est obligatoire." })
   @IsDateString({ strict: true }, { message: "La date du match doit être au format valide (ISO)." })
   @Matches(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$/, {

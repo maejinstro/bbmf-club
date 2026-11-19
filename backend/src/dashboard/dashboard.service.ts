@@ -65,7 +65,13 @@ export class DashboardService {
     let goalsFor = 0;
     let goalsAgainst = 0;
 
+    let cupMatchesPlayed = 0;
+
     validMatches.forEach((match) => {
+      if (match.competition === 'cup') {
+        cupMatchesPlayed += 1;
+        return;
+      }
       const gf = Number(match.scoreClub);
       const ga = Number(match.scoreOpp);
       goalsFor += gf;
@@ -76,7 +82,7 @@ export class DashboardService {
       else losses += 1;
     });
 
-    const matchesPlayed = validMatches.length;
+    const matchesPlayed = validMatches.length - cupMatchesPlayed;
     const points = wins * 3 + draws * 1;
     const goalDifference = goalsFor - goalsAgainst;
 
@@ -101,6 +107,7 @@ export class DashboardService {
     return {
       seasonId,
       matchesPlayed,
+      cupMatchesPlayed,
       wins,
       draws,
       losses,

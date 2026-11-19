@@ -10,5 +10,6 @@ export interface MatchResponseDto {
   scoreClub: number | null;
   scoreOpp: number | null;
   status: string;
+  competition: 'league' | 'cup';
   result: 'victoire' | 'nul' | 'défaite' | null;
 }

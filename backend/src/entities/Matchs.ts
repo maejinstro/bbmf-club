@@ -28,6 +28,9 @@ export class Matchs {
   })
   matchStatus: string;
 
+  @Column('varchar', { length: 12, default: 'league' })
+  competition: 'league' | 'cup';
+
   @Column("character varying", {
     name: "home_away",
     nullable: true,
